@@ -6,6 +6,7 @@ from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 from PIL import Image
 
 SRC, OUT, CDN = sys.argv[1], sys.argv[2], sys.argv[3].rstrip('/')
+MEDIA = (sys.argv[4] if len(sys.argv) > 4 else CDN).rstrip('/')  # картинки и видео (Яндекс Object Storage)
 IMG_DIR = os.path.join(OUT, 'img')
 os.makedirs(IMG_DIR, exist_ok=True)
 for d in ('tilda', 'tilda-txt'):
@@ -213,7 +214,7 @@ def img(page_rel, src, max_w=1600, q=84):
         if USED_NAMES.setdefault(name, key) != key:
             name = f'{base}-{h}-{max_w}.webp'
         im.save(os.path.join(IMG_DIR, name), 'WEBP', quality=q, method=6)
-    url = f'{CDN}/img/{name}'
+    url = f'{MEDIA}/img/{name}'
     IMAGES[key] = url
     return url
 
@@ -1187,7 +1188,7 @@ def build_header_footer():
     css_url, js_url = shared_assets()
     style = '<style>.rb{background:#2b3035;color:#fff}</style>\n'
     org = {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Революшн Био', 'legalName': 'ООО «Революшн Био»',
-           'url': SITE + '/', 'logo': f'{CDN}/favicon/android-chrome-512x512.png', 'email': EMAIL, 'telephone': PHONE,
+           'url': SITE + '/', 'logo': f'{MEDIA}/favicon/android-chrome-512x512.png', 'email': EMAIL, 'telephone': PHONE,
            'address': {'@type': 'PostalAddress', 'streetAddress': 'ул. Земляной Вал, д. 7, офис 408', 'addressLocality': 'Москва',
                        'postalCode': '105064', 'addressCountry': 'RU'},
            'sameAs': ['https://t.me/revolutionbio', 'https://vk.com/revolutionbio', 'https://dzen.ru/revolutionbio', 'https://rutube.ru/channel/42947212/']}
@@ -1239,7 +1240,8 @@ def jd_products():
             comp = ''.join(f'<li><b>{esc(g)}</b> — {esc(t)}</li>' for g, t in p['comp'])
             at = next((i for i, (k, _) in enumerate(fields) if k == 'Как применять'), len(fields))
             fields.insert(at, ('Состав', f'<details class="rb-comp"><summary>Все группы компонентов · {len(p["comp"])}</summary><ul>{comp}</ul></details>'))
-        out.append(dict(id=p['id'], en=p['en'], title=p['title'], desc=p['desc'], img=img('index.html', p['img'], 900) if p['img'].startswith('source/') else p['img'], alt=p.get('alt') or p['title'],
+        src = p['img'] if p['img'].startswith('source/') else 'source/jeuderm/' + p['img'].rsplit('/', 1)[-1]
+        out.append(dict(id=p['id'], en=p['en'], title=p['title'], desc=p['desc'], img=img('index.html', src, 480, 78), img_full=img('index.html', src, 1000, 80), alt=p.get('alt') or p['title'],
                         care=p['care'].split(), lines=p['lines'], vol=p.get('vol'), care_t=p.get('care_t'),
                         ppm=f'Пептиды {p["ppm"]}' if p.get('ppm') else None,
                         key=p.get('key') or key_parts(dict(p['fields']).get('Активные ингредиенты', '')),
@@ -1541,7 +1543,7 @@ def asset(src):
     base, ext = os.path.splitext(os.path.basename(path))
     name = f'{base}-{hashlib.md5(data).hexdigest()[:6]}{ext}'
     open(os.path.join(IMG_DIR, name), 'wb').write(data)
-    return f'{CDN}/img/{name}'
+    return f'{MEDIA}/img/{name}'
 
 
 PDRN_COMP = [
@@ -1704,7 +1706,7 @@ def build_about():
 
 
 def build_proizvoditel():
-    letter = 'https://cdn.jsdelivr.net/gh/freyia-me/-@16606b2/images/home/distributor-letter.webp'
+    letter = img('index.html', 'source/distributor-letter.webp', 600, 80)
     body = hero('Производитель', [('Производитель', None)], '<p>VIRTA-MED KOREA Co., LTD — южнокорейская компания из Тэджона, производитель профессиональной космецевтики JeuDérm, Rejusome и Calyra Lux&nbsp;5.</p>') + f'''
 <section class="rb-sec" style="padding-top:0"><div class="rb-wrap">{stats([('ISO · GMP', 'международные стандарты производства'), ('50 000+', 'процедур в клиниках и центрах'), ('20+', 'стран, где работают с продукцией'), ('Корея', 'Тэджон, собственное производство')])}</div></section>
 {section('Наука', 'Клинически протестированные формулы', feats([

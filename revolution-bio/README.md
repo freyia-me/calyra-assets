@@ -107,6 +107,14 @@ T123 с подвалом). Тогда они работают на всех ст
    должна открыться страница Crystal PDRN.
 6. После проверки нового сайта отключите хостинг Joomla на nic.ru.
 
+## Картинки и видео в Яндекс Object Storage
+Картинки, видео и фавиконы лежат в бакете `revolution-bio`, папка `revolution-bio-site`
+(`https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/…` и `…/favicon/…`).
+Стили, скрипт и составы JeuDérm (`img/rb-*.css`, `img/rb-*.js`, `img/jeuderm-*.json`) пока остаются на jsDelivr.
+Список всех файлов, которые должны быть в бакете, — `yandex-files.txt`.
+Сборка: `gen.py <зеркало> <папка> <CDN для стилей> https://storage.yandexcloud.net/revolution-bio/revolution-bio-site` —
+новые картинки из `<папка>/img` (кроме .css/.js/.json) загрузить в `revolution-bio-site/img/`.
+
 ## Структура сайта
 
 **Меню:** Главная · Препараты ▾ (JeuDérm, Rejusome, Calyra Lux 5, Crystal PDRN) · Для профессионалов ▾
