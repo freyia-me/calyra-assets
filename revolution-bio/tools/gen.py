@@ -1043,7 +1043,8 @@ r.querySelectorAll('.rb-cat').forEach(function(cat){
   dlg.querySelector('.rb-dlg__meta').textContent=pd.querySelector('.rb-prod__meta').textContent;var u=pd.getAttribute('data-url'),more=u?'<div class="rb-dl"><dt>Подробнее</dt><dd><a href="'+u+'" target="_blank" rel="noopener">Описание, протоколы и результаты на сайте бренда →</a></dd></div>':'';
   var id=c.getAttribute('data-id'),dl=dlg.querySelector('.rb-dlg__dl'),cat=c.closest('.rb-cat'),src=cat&&cat.getAttribute('data-details');dlg.setAttribute('data-cur',id);
   if(src&&!pd.querySelector('.rb-dl')){dl.innerHTML='<div class="rb-dl"><dd class="rb-muted">Загружаем состав…</dd></div>';
-   (DET[src]||(DET[src]=fetch(src).then(function(x){return x.json();}))).then(function(d){if(dlg.getAttribute('data-cur')===id)dl.innerHTML=(d[id]||'')+more;})['catch'](function(){delete DET[src];if(dlg.getAttribute('data-cur')===id)dl.innerHTML=more;});}
+   (DET[src]||(DET[src]=new Promise(function(ok,no){var k=src.split('/').pop().replace(/\\.js$/,''),g=function(){return window.RB_DET&&window.RB_DET[k];};if(g())return ok(g());
+    var sc=document.createElement('script');sc.src=src;sc.onload=function(){g()?ok(g()):no();};sc.onerror=no;document.head.appendChild(sc);}))).then(function(d){if(dlg.getAttribute('data-cur')===id)dl.innerHTML=(d[id]||'')+more;})['catch'](function(){delete DET[src];if(dlg.getAttribute('data-cur')===id)dl.innerHTML=more;});}
   else dl.innerHTML=[].map.call(pd.querySelectorAll('.rb-dl'),function(x){return x.outerHTML;}).join('')+more;
   if(!dlg.open){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}dlg.querySelector('.rb-dlg__bd').scrollTop=0;
   if(history.replaceState)history.replaceState(null,'',location.pathname+location.search+'#p-'+c.getAttribute('data-id'));}
@@ -1301,10 +1302,12 @@ def dl_html(p):
 
 
 def details_file(stem, products):
-    """состав и применение товаров — отдельным JSON на CDN, окно товара подгружает его при открытии"""
-    data = json.dumps({p['id']: dl_html(p) for p in products}, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
-    name = f'{stem}-{hashlib.md5(data).hexdigest()[:8]}.json'
-    open(os.path.join(IMG_DIR, name), 'wb').write(data)
+    """состав и применение товаров — отдельным файлом, окно товара подгружает его при открытии.
+    Это скрипт, а не JSON: так файл грузится с другого адреса без настройки CORS в хранилище"""
+    data = json.dumps({p['id']: dl_html(p) for p in products}, ensure_ascii=False, separators=(',', ':'))
+    key = f'{stem}-{hashlib.md5(data.encode("utf-8")).hexdigest()[:8]}'
+    name = f'{key}.js'
+    open(os.path.join(IMG_DIR, name), 'wb').write(f'(window.RB_DET=window.RB_DET||{{}})["{key}"]={data};'.encode('utf-8'))
     return f'{CDN}/img/{name}'
 
 

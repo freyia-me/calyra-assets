@@ -55,7 +55,7 @@ https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/jd-atocar
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/jd-atocare-intensive-cream-ea4f0f.webp
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/jd-atocare-mild-cleanser-610292-1000.webp
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/jd-atocare-mild-cleanser-610292.webp
-https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/jeuderm-949fe3ac.json
+https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/jeuderm-949fe3ac.js
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/lift-intense-viso-contour-b1fa42-1000.webp
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/lift-intense-viso-contour-b1fa42.webp
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/logo-header-f12c64.webp
@@ -101,7 +101,7 @@ https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/photo-rej
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/photo-rejusome-plus-052244-1000.webp
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/photo-rejusome-plus-052244.webp
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/rb-08f9fb77.css
-https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/rb-ef8c3e56.js
+https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/rb-0d12aca5.js
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/reform-age-collagen-tonic-5d4005-1000.webp
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/reform-age-collagen-tonic-5d4005.webp
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/reform-age-intensive-cream-080430-1000.webp
