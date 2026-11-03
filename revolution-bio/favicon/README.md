@@ -23,9 +23,9 @@
    HTML-код для вставки внутрь head** — вставьте:
 
 ```html
-<link rel="icon" type="image/svg+xml" href="https://cdn.jsdelivr.net/gh/freyia-me/calyra-assets@f9a39ab52285/revolution-bio/favicon/favicon.svg">
-<link rel="icon" type="image/png" sizes="96x96" href="https://cdn.jsdelivr.net/gh/freyia-me/calyra-assets@f9a39ab52285/revolution-bio/favicon/favicon-96x96.png">
-<link rel="mask-icon" href="https://cdn.jsdelivr.net/gh/freyia-me/calyra-assets@f9a39ab52285/revolution-bio/favicon/safari-pinned-tab.svg" color="#36cbe0">
+<link rel="icon" type="image/svg+xml" href="https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/favicon/favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/favicon/favicon-96x96.png">
+<link rel="mask-icon" href="https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/favicon/safari-pinned-tab.svg" color="#36cbe0">
 <meta name="theme-color" content="#2b3035">
 ```
 
