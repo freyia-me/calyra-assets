@@ -117,7 +117,7 @@
       <div class="cl-btns"><a class="cl-btn cl-btn-main" href="#popup:ask_contacts">Написать нам</a></div>
     </div>
     <div class="cl-photo">
-      <img src="https://cdn.jsdelivr.net/gh/freyia-me/calyra-assets@d88d3d39dbfb/Patient/product-original.webp" alt="Упаковка JeuDérm CALYRA LUX 5 и шприцы" loading="lazy">
+      <img src="https://storage.yandexcloud.net/revolution-bio/calyralux/Patient/product-original.webp" alt="Упаковка JeuDérm CALYRA LUX 5 и шприцы" loading="lazy">
     </div>
   </div>
 </section>

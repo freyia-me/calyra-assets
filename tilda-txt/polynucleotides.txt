@@ -274,7 +274,7 @@
 
   <!-- HERO -->
   <section class="clx-hero">
-    <img class="clx-hero__img" src="https://cdn.jsdelivr.net/gh/freyia-me/calyra-assets@main/polynucleotides/hero-chain.webp" alt="Полинуклеотидная цепь" width="1835" height="857">
+    <img class="clx-hero__img" src="https://storage.yandexcloud.net/revolution-bio/calyralux/polynucleotides/hero-chain.webp" alt="Полинуклеотидная цепь" width="1835" height="857">
     <div class="clx-wrap">
       <div class="clx-hero__body">
         <ul class="clx-chips">
@@ -296,7 +296,7 @@
   <section class="clx-sec">
     <div class="clx-wrap">
       <div class="clx-comp">
-        <img class="clx-comp__art" src="https://cdn.jsdelivr.net/gh/freyia-me/calyra-assets@main/technology/pn-dna-emblem.webp" alt="Эмблема двойной нуклеотидной цепи" width="1000" height="1000" loading="lazy">
+        <img class="clx-comp__art" src="https://storage.yandexcloud.net/revolution-bio/calyralux/technology/pn-dna-emblem.webp" alt="Эмблема двойной нуклеотидной цепи" width="1000" height="1000" loading="lazy">
         <div>
           <h2 class="clx-h2">Длинные цепи из <em>знакомых орга&shy;низму</em> звеньев</h2>
           <div class="clx-eq" data-anim aria-label="Нуклеотид состоит из азотистого основания, сахара и фосфатной группы">
@@ -324,7 +324,7 @@
         <p class="clx-lead">В водной среде тканей полинуклеотидные цепи распределяются в межклеточном пространстве и формируют вокруг себя гидратированную среду.</p>
       </div>
       <div class="clx-skin">
-        <img src="https://cdn.jsdelivr.net/gh/freyia-me/calyra-assets@main/polynucleotides/skin-pn.webp" alt="Срез кожи: полинуклеотидные цепи и фибробласты в межклеточном матриксе" width="1400" height="820" loading="lazy">
+        <img src="https://storage.yandexcloud.net/revolution-bio/calyralux/polynucleotides/skin-pn.webp" alt="Срез кожи: полинуклеотидные цепи и фибробласты в межклеточном матриксе" width="1400" height="820" loading="lazy">
         <div>
           <p class="clx-lead">Действие полинуклеотидов нельзя свести к одному рецептору или одному клеточному процессу. Его рассматривают как сочетание двух факторов:</p>
           <ul class="clx-roles">
@@ -358,7 +358,7 @@
         <p class="clx-lead">Полинуклеотиды биодеградируемы: они не остаются в тканях в неизменном виде, а постепенно расщепляются естественными ферментами.</p>
       </div>
       <div class="clx-chainart">
-        <img src="https://cdn.jsdelivr.net/gh/freyia-me/calyra-assets@main/polynucleotides/fibroblasts.webp" alt="Полинуклеотидная цепь распадается на фрагменты рядом с фибробластами" width="1800" height="658" loading="lazy">
+        <img src="https://storage.yandexcloud.net/revolution-bio/calyralux/polynucleotides/fibroblasts.webp" alt="Полинуклеотидная цепь распадается на фрагменты рядом с фибробластами" width="1800" height="658" loading="lazy">
         <span class="clx-pin" style="left:22%;top:14%" aria-hidden="true">1</span>
         <span class="clx-pin" style="left:73%;top:44%" aria-hidden="true">2</span>
         <span class="clx-pin" style="left:92%;top:62%" aria-hidden="true">3</span>
@@ -378,7 +378,7 @@
   <section class="clx-sec">
     <div class="clx-wrap">
       <div class="clx-net">
-        <img class="clx-net__art" src="https://cdn.jsdelivr.net/gh/freyia-me/calyra-assets@main/polynucleotides/system-circle.webp" alt="Единая система: гиалуронат натрия, полинуклеотиды и фибробласт в центре" width="1000" height="977" loading="lazy">
+        <img class="clx-net__art" src="https://storage.yandexcloud.net/revolution-bio/calyralux/polynucleotides/system-circle.webp" alt="Единая система: гиалуронат натрия, полинуклеотиды и фибробласт в центре" width="1000" height="977" loading="lazy">
         <div>
           <ul class="clx-chips"><li class="clx-chip">Роль в CALYRA LUX&nbsp;5</li></ul>
           <h2 class="clx-h2">Естественное обновление <em>внутри общей системы</em></h2>
@@ -401,8 +401,8 @@
         <p class="clx-lead">Откуда взялись полинуклеотиды, как они устроены и какую роль играют в формуле CALYRA LUX&nbsp;5. Со звуком.</p>
       </div>
       <div class="cv-single">
-      <figure class="cv-player cv-player--big" data-src="https://cdn.jsdelivr.net/gh/freyia-me/calyra-assets@e8b31551f572/video/calyra-pn.mp4" style="--cv-accent:#651d2d">
-        <div class="cv-frame"><img class="cv-poster" src="https://cdn.jsdelivr.net/gh/freyia-me/calyra-assets@e8b31551f572/video/calyra-pn-poster.jpg" alt="" loading="lazy" width="1280" height="720"><button class="cv-play" type="button" aria-label="Смотреть видео: Полинуклеотиды (PN): как они работают в коже"><span></span></button><span class="cv-dur">3:20</span></div>
+      <figure class="cv-player cv-player--big" data-src="https://storage.yandexcloud.net/revolution-bio/calyralux/video/calyra-pn.mp4" style="--cv-accent:#651d2d">
+        <div class="cv-frame"><img class="cv-poster" src="https://storage.yandexcloud.net/revolution-bio/calyralux/video/calyra-pn-poster.jpg" alt="" loading="lazy" width="1280" height="720"><button class="cv-play" type="button" aria-label="Смотреть видео: Полинуклеотиды (PN): как они работают в коже"><span></span></button><span class="cv-dur">3:20</span></div>
         <figcaption><b>Полинуклеотиды (PN): как они работают в коже</b><span>История, строение и роль в формуле</span></figcaption>
       </figure>
       </div>
@@ -455,7 +455,7 @@
   <section class="clx-sec" style="padding-top:0">
     <div class="clx-wrap">
       <div class="clx-cta">
-        <img class="clx-cta__img" src="https://cdn.jsdelivr.net/gh/freyia-me/calyra-assets@main/technology/product-scene.webp" alt="Упаковка и шприцы CALYRA LUX&nbsp;5" loading="lazy">
+        <img class="clx-cta__img" src="https://storage.yandexcloud.net/revolution-bio/calyralux/technology/product-scene.webp" alt="Упаковка и шприцы CALYRA LUX&nbsp;5" loading="lazy">
         <div class="clx-cta__body">
           <h2 class="clx-h2">CALYRA LUX&nbsp;5 <em>для вашей практики</em></h2>
           <p class="clx-lead">Прайс, протоколы применения и информация об обучении для специалистов.</p>
@@ -466,9 +466,9 @@
         </div>
       </div>
       <div class="clx-more">
-        <a href="/technology-calyra-lux-5"><img src="https://cdn.jsdelivr.net/gh/freyia-me/calyra-assets@main/technology/hero-strands.webp" alt="" loading="lazy" style="object-fit:cover;border-radius:50%"><span>Технология CALYRA LUX&nbsp;5<small>Как работают три компонента</small></span><i>↗</i></a>
-        <a href="/cap-peptide-5-telomery-kozhi"><img src="https://cdn.jsdelivr.net/gh/freyia-me/calyra-assets@main/technology/cap-peptide-5.webp" alt="" loading="lazy"><span>CAP Пептид&nbsp;5<small>1000 ppm</small></span><i>↗</i></a>
-        <a href="/gialuronat-natriya-calyra-lux-5"><img src="https://cdn.jsdelivr.net/gh/freyia-me/calyra-assets@main/technology/ha-drop.webp" alt="" loading="lazy"><span>Гиалуронат натрия<small>1%</small></span><i>↗</i></a>
+        <a href="/technology-calyra-lux-5"><img src="https://storage.yandexcloud.net/revolution-bio/calyralux/technology/hero-strands.webp" alt="" loading="lazy" style="object-fit:cover;border-radius:50%"><span>Технология CALYRA LUX&nbsp;5<small>Как работают три компонента</small></span><i>↗</i></a>
+        <a href="/cap-peptide-5-telomery-kozhi"><img src="https://storage.yandexcloud.net/revolution-bio/calyralux/technology/cap-peptide-5.webp" alt="" loading="lazy"><span>CAP Пептид&nbsp;5<small>1000 ppm</small></span><i>↗</i></a>
+        <a href="/gialuronat-natriya-calyra-lux-5"><img src="https://storage.yandexcloud.net/revolution-bio/calyralux/technology/ha-drop.webp" alt="" loading="lazy"><span>Гиалуронат натрия<small>1%</small></span><i>↗</i></a>
       </div>
       <div class="clx-disclaimer">
         <span>Профессиональный косметический продукт для наружного применения</span>

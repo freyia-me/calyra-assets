@@ -151,7 +151,7 @@
 
 <!-- ===== 1. ПЕРВЫЙ ЭКРАН ===== -->
 <section class="cl-hero" id="cl-top">
-  <img class="cl-hero-bg" src="https://cdn.jsdelivr.net/gh/freyia-me/calyra-assets@d88d3d39dbfb/Cosmetology/lab-glass.webp" alt="" fetchpriority="high">
+  <img class="cl-hero-bg" src="https://storage.yandexcloud.net/revolution-bio/calyralux/Cosmetology/lab-glass.webp" alt="" fetchpriority="high">
   <div class="cl-wrap">
     <div class="cl-hero-text">
       <span class="cl-kicker">CALYRA LUX 5 · обучение для специалистов</span>

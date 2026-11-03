@@ -15,7 +15,7 @@
    "alternateName": "JeuDérm CALYRA LUX 5",
    "legalName": "ООО «Революшн Био»",
    "url": "https://calyralux.ru/",
-   "logo": "https://cdn.jsdelivr.net/gh/freyia-me/calyra-assets@9ae4619e389a/favicon/android-chrome-512x512.png",
+   "logo": "https://storage.yandexcloud.net/revolution-bio/calyralux/favicon/android-chrome-512x512.png",
    "telephone": "+7 495 147-70-40",
    "email": "info@revolution.bio",
    "taxID": "9709100594",
