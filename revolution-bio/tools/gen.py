@@ -359,7 +359,7 @@ def cat_description(page_rel, s):
     return clean(page_rel, el)
 
 # ---------------------------------------------------------------- вёрстка
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net">'
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="' + '/'.join(CDN.split('/')[:3]) + '">'
          '<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">'
          '<noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet"></noscript>')
 
