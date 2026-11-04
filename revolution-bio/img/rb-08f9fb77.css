@@ -191,7 +191,7 @@
 .rb .rb-hero{position:relative;padding:48px 0 20px;isolation:isolate}
 .rb .rb-hero::before{content:"";position:absolute;inset:0 0 -120px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .8s;
   -webkit-mask-image:linear-gradient(180deg,#000 10%,transparent 100%);mask-image:linear-gradient(180deg,#000 10%,transparent 100%)}
-.rb.rb-ready .rb-hero::before{background:url('https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/inner-bg-0a67eb.webp') center/cover no-repeat;opacity:.12}
+.rb.rb-ready .rb-hero::before{background:url('inner-bg-0a67eb.webp') center/cover no-repeat;opacity:.12}
 .rb .rb-hero--art .rb-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:40px;align-items:center}
 .rb .rb-hero__art{width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
 .rb.rb-js .rb-hero__art{animation:rb-float 7s ease-in-out infinite}

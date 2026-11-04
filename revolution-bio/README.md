@@ -9,7 +9,7 @@
 |---|---|
 | `tilda/*.html` | 14 страниц, плюс `header.html` (шапка с меню) и `footer.html` (подвал). Каждый файл вставляется целиком в один блок T123 |
 | `tilda-txt/*.txt` | То же самое в формате .txt, удобно открыть и скопировать с телефона |
-| `img/` | Фото с сайта, уменьшенные и сжатые (WebP). Подгружаются автоматически через jsDelivr |
+| `img/` | Копии общих стилей и скрипта (`rb-*.css`, `rb-*.js`) и составов JeuDérm (`jeuderm-*.js`), которые лежат в Яндекс Object Storage |
 | `img/rb-*.css`, `img/rb-*.js` | Общие стили и скрипт всех страниц — подключаются ссылкой, поэтому код страниц короткий |
 | `img/jeuderm-*.json` | Состав и применение средств JeuDérm — окно товара подгружает их при открытии |
 | `redirects-main.txt` | 20 главных редиректов — разделы и товары старого сайта, вносить в первую очередь |
@@ -107,13 +107,17 @@ T123 с подвалом). Тогда они работают на всех ст
    должна открыться страница Crystal PDRN.
 6. После проверки нового сайта отключите хостинг Joomla на nic.ru.
 
-## Картинки и видео в Яндекс Object Storage
-Картинки, видео и фавиконы лежат в бакете `revolution-bio`, папка `revolution-bio-site`
-(`https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/…` и `…/favicon/…`).
-Стили, скрипт и составы JeuDérm (`img/rb-*.css`, `img/rb-*.js`, `img/jeuderm-*.json`) пока остаются на jsDelivr.
+## Файлы сайта в Яндекс Object Storage
+Всё, что подгружают страницы, — картинки, видео, фавиконы, общие стили и скрипт, составы JeuDérm — лежит
+в бакете `revolution-bio`, папка `revolution-bio-site`:
+`https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/…` и `…/favicon/…`.
 Список всех файлов, которые должны быть в бакете, — `yandex-files.txt`.
-Сборка: `gen.py <зеркало> <папка> <CDN для стилей> https://storage.yandexcloud.net/revolution-bio/revolution-bio-site` —
-новые картинки из `<папка>/img` (кроме .css/.js/.json) загрузить в `revolution-bio-site/img/`.
+
+Составы JeuDérm подключаются как скрипт (`jeuderm-*.js`), а не через `fetch`, поэтому CORS в бакете не нужен.
+
+Сборка: `gen.py <зеркало> <папка> https://storage.yandexcloud.net/revolution-bio/revolution-bio-site https://storage.yandexcloud.net/revolution-bio/revolution-bio-site`.
+Имена файлов содержат хэш содержимого: изменённые стили, скрипт или картинка получают новое имя.
+После сборки новые файлы из `<папка>/img` загрузить в `revolution-bio-site/img/`, затем обновить блоки в Tilda.
 
 ## Структура сайта
 
