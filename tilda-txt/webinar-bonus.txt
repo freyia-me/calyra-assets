@@ -152,7 +152,9 @@
 #calyra-wb .wb-idea .wb-lead{color:rgba(255,255,255,.75)}
 #calyra-wb .wb-idea-pic{position:relative;margin:40px 0 48px;border-radius:24px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 40px 80px rgba(0,0,0,.45)}
 #calyra-wb .wb-idea-pic img{width:100%;height:100%;object-fit:cover}
-#calyra-wb .wb-idea-pic figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 32px 26px;background:linear-gradient(transparent,rgba(16,12,18,.85));font-family:var(--serif);font-size:clamp(1.05rem,1.8vw,1.45rem);line-height:1.35;max-width:none}
+#calyra-wb .wb-idea-pic figcaption{position:absolute;left:0;right:0;bottom:0;padding:90px 36px 28px;background:linear-gradient(transparent,rgba(16,12,18,.9) 55%)}
+#calyra-wb .wb-idea-pic figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.15rem,2vw,1.6rem);line-height:1.3;max-width:34ch}
+#calyra-wb .wb-idea-pic figcaption span{display:block;margin-top:10px;font-size:.95rem;line-height:1.55;color:rgba(255,255,255,.78);max-width:72ch}
 #calyra-wb .wb-idea-h{color:#fff;font-size:clamp(1.5rem,2.4vw,2rem)}
 #calyra-wb .wb-idea .wb-fact{border-color:var(--rose)}
 #calyra-wb .wb-idea .wb-fact b{color:var(--rose)}
@@ -318,10 +320,10 @@
 <section class="wb-sec wb-idea">
   <div class="wb-wrap">
     <span class="wb-kicker">Напомним о продукте</span>
-    <h2 style="max-width:none">Идея медузы — в формуле для кожи</h2>
+    <h2 style="max-width:none">Код бессмертной медузы</h2>
     <figure class="wb-idea-pic">
       <img src="https://storage.yandexcloud.net/revolution-bio/calyralux/assets/meduza-calyra-lux-kozha.png" alt="Медуза и слои кожи — символ клеточного долголетия" loading="lazy">
-      <figcaption>Медуза — символ клеточного долголетия. В CALYRA LUX 5 нет ничего из медузы — только её идея.</figcaption>
+      <figcaption><b>Бессмертная медуза умеет начинать жизнь заново. Её секрет записан в памяти клеток.</b><span>У кожи тоже есть свои часы — теломеры: они отсчитывают молодость каждой клетки. CALYRA LUX 5 помогает беречь их ход — через поддержку теломерной защиты кожи. Из медузы в формуле нет ничего — только её идея.</span></figcaption>
     </figure>
     <div class="wb-product">
       <div>
