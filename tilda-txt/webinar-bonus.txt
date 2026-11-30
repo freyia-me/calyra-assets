@@ -140,13 +140,24 @@
 #calyra-wb .wb-video-soon span{color:rgba(255,255,255,.75);font-size:.98rem;max-width:44ch}
 
 /* ПРОДУКТ */
-#calyra-wb .wb-product{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+#calyra-wb .wb-product{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 #calyra-wb .wb-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
 #calyra-wb .wb-fact{border-top:1.5px solid var(--wine-2);padding-top:12px}
 #calyra-wb .wb-fact b{display:block;font-family:var(--serif);font-weight:400;font-size:1.7rem;color:var(--wine-2);line-height:1.1}
 #calyra-wb .wb-fact span{font-size:.88rem;color:#4a5560}
 #calyra-wb .wb-product .wb-btns a.wb-btn--line{border-color:var(--wine);color:var(--wine)}
-#calyra-wb .wb-product img{border-radius:24px;aspect-ratio:4/5;object-fit:cover;width:100%}
+#calyra-wb .wb-idea{background:linear-gradient(180deg,#140f16,#1d1219);color:#fff}
+#calyra-wb .wb-idea h2{color:#fff}
+#calyra-wb .wb-idea .wb-kicker{color:var(--rose)}
+#calyra-wb .wb-idea .wb-lead{color:rgba(255,255,255,.75)}
+#calyra-wb .wb-idea-pic{position:relative;margin:40px 0 48px;border-radius:24px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+#calyra-wb .wb-idea-pic img{width:100%;height:100%;object-fit:cover}
+#calyra-wb .wb-idea-pic figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 32px 26px;background:linear-gradient(transparent,rgba(16,12,18,.85));font-family:var(--serif);font-size:clamp(1.05rem,1.8vw,1.45rem);line-height:1.35;max-width:none}
+#calyra-wb .wb-idea-h{color:#fff;font-size:clamp(1.5rem,2.4vw,2rem)}
+#calyra-wb .wb-idea .wb-fact{border-color:var(--rose)}
+#calyra-wb .wb-idea .wb-fact b{color:var(--rose)}
+#calyra-wb .wb-idea .wb-fact span{color:rgba(255,255,255,.7)}
+#calyra-wb .wb-idea .wb-facts{margin-top:0}
 
 /* УСЛОВИЯ */
 #calyra-wb .wb-terms{background:var(--sand-soft);border-radius:22px;padding:28px 32px;font-size:.92rem;color:#4a5560;margin-top:0}
@@ -178,6 +189,10 @@
   #calyra-wb .wb-sticky a{flex:1;min-height:50px;padding:0 10px;font-size:.92rem}
 }
 @media (max-width:560px){
+  #calyra-wb .wb-idea-pic{aspect-ratio:auto;margin:28px 0 32px;overflow:visible;box-shadow:none}
+  #calyra-wb .wb-idea-pic img{aspect-ratio:4/3;border-radius:18px;object-position:20% 50%}
+  #calyra-wb .wb-idea-pic figcaption{position:static;padding:16px 0 0;background:none}
+  #calyra-wb .wb-idea .wb-fact b{font-size:1.15rem;white-space:nowrap}
   #calyra-wb .wb-bonuses,#calyra-wb .wb-steps{grid-template-columns:1fr}
   #calyra-wb .wb-step::after{display:none}
   #calyra-wb .wb-btn{width:100%}
@@ -300,23 +315,31 @@
 </section>
 
 <!-- ===== 6. О ПРОДУКТЕ ===== -->
-<section class="wb-sec wb-steps-sec">
-  <div class="wb-wrap wb-product">
-    <div>
-      <span class="wb-kicker">Напомним о продукте</span>
-      <h2>CALYRA LUX 5 — три компонента в одном шприце</h2>
-      <p class="wb-lead">CAP Пептид 5, полинуклеотиды (PN) и гиалуронат натрия: видимый результат после первой процедуры и поддержка качества кожи на весь курс.</p>
-      <div class="wb-facts">
-        <div class="wb-fact"><b>1000 ppm</b><span>CAP Пептид 5</span></div>
-        <div class="wb-fact"><b>2%</b><span>полинуклеотиды (PN)</span></div>
-        <div class="wb-fact"><b>1%</b><span>гиалуронат натрия</span></div>
+<section class="wb-sec wb-idea">
+  <div class="wb-wrap">
+    <span class="wb-kicker">Напомним о продукте</span>
+    <h2 style="max-width:none">Идея медузы — в формуле для кожи</h2>
+    <figure class="wb-idea-pic">
+      <img src="https://storage.yandexcloud.net/revolution-bio/calyralux/assets/meduza-calyra-lux-kozha.png" alt="Медуза и слои кожи — символ клеточного долголетия" loading="lazy">
+      <figcaption>Медуза — символ клеточного долголетия. В CALYRA LUX 5 нет ничего из медузы — только её идея.</figcaption>
+    </figure>
+    <div class="wb-product">
+      <div>
+        <h3 class="wb-idea-h">CALYRA LUX 5 — три компонента в одном шприце</h3>
+        <p class="wb-lead">CAP Пептид 5, полинуклеотиды (PN) и гиалуронат натрия: видимый результат после первой процедуры и поддержка качества кожи на весь курс. Не нужно много продуктов — нужен один.</p>
       </div>
-      <div class="wb-btns">
-        <a class="wb-btn wb-btn--main" href="#wb-managers" data-wb-scroll>Связаться с менеджером</a>
-        <a class="wb-btn wb-btn--line" href="/cometology" style="border:1.5px solid var(--wine);color:var(--wine)">Протоколы и результаты</a>
+      <div>
+        <div class="wb-facts">
+          <div class="wb-fact"><b>1000 ppm</b><span>CAP Пептид 5</span></div>
+          <div class="wb-fact"><b>2%</b><span>полинуклеотиды (PN)</span></div>
+          <div class="wb-fact"><b>1%</b><span>гиалуронат натрия</span></div>
+        </div>
+        <div class="wb-btns">
+          <a class="wb-btn wb-btn--main" href="#wb-managers" data-wb-scroll>Связаться с менеджером</a>
+          <a class="wb-btn wb-btn--ghost" href="/cometology">Протоколы и результаты</a>
+        </div>
       </div>
     </div>
-    <img src="https://storage.yandexcloud.net/revolution-bio/calyralux/assets/calyra-lux-5-box-reflection.jpg" alt="Упаковка CALYRA LUX 5 и шприцы" loading="lazy">
   </div>
 </section>
 
