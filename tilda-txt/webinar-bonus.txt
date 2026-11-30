@@ -382,9 +382,9 @@ var WB = {
   managers: [
     { name: "Отдел продаж",  role: "Революшн Био · CALYRA LUX 5", photo: "",
       phone: "+74951477040", phoneText: "+7 (495) 147-70-40",
-      telegram: "https://t.me/revolutionbio",
+      telegram: "https://t.me/revolution_bio",
       whatsapp: "https://wa.me/message/67P2PBU2MF5QD1",
-      max: "", vk: "" }
+      max: "https://max.ru/u/f9LHodD0cOLKBWLODghgiSo7Io7UdoSgD9WyEFyj38AwuRwPD6M5HL3syog", vk: "" }
     // Чтобы добавить менеджера, поставьте запятую после } выше и скопируйте блок:
     // { name: "Имя Фамилия", role: "Менеджер по работе с косметологами", photo: "",
     //   phone: "+79990000000", phoneText: "+7 (999) 000-00-00",
