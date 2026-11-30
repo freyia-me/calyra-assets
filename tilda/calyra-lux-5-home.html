@@ -106,6 +106,26 @@
 
 #calyra-editorial .ce-dark { position: relative; overflow: hidden; background: #15161b; color: #f8f6f3; padding: 122px 0 108px; }
 #calyra-editorial .ce-dark::before { content: "ДОЛГОЛЕТИЕ"; position: absolute; left: -2vw; bottom: -35px; font-family: "Prata", Georgia, serif; font-size: clamp(100px, 16vw, 230px); line-height: .8; color: rgba(255,255,255,.045); letter-spacing: -.06em; white-space: nowrap; }
+#calyra-editorial .ce-dark:has(+ .ce-jelly)::before { bottom: 18px; }
+#calyra-editorial .ce-dark:has(+ .ce-jelly) { padding-bottom: 150px; }
+#calyra-editorial .ce-jelly { position: relative; overflow: hidden; background: #15161b; color: #f8f6f3; padding: 0 0 96px; }
+#calyra-editorial .ce-jelly-pic { position: relative; height: clamp(460px, 52vw, 760px); }
+#calyra-editorial .ce-jelly-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; display: block; }
+#calyra-editorial .ce-jelly-pic::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #15161b 0%, rgba(21,22,27,0) 22%, rgba(21,22,27,0) 55%, rgba(21,22,27,.75) 80%, #15161b 100%), linear-gradient(90deg, rgba(21,22,27,.55), rgba(21,22,27,0) 35%); }
+#calyra-editorial .ce-jelly-copy { position: relative; z-index: 2; margin-top: -190px; }
+#calyra-editorial .ce-jelly-copy .ce-label { color: #e8afc0; }
+#calyra-editorial .ce-jelly-copy .ce-h2 { margin: 22px 0 26px; max-width: 760px; }
+#calyra-editorial .ce-jelly-copy .ce-h2 i { color: #e9b6c5; font-weight: 400; }
+#calyra-editorial .ce-jelly-copy p { margin: 0; max-width: 640px; color: #c9cad0; font-size: 15px; line-height: 1.75; }
+#calyra-editorial .ce-jelly-copy p.ce-jelly-lead { font-family: "Prata", Georgia, serif; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.4; color: #f8f6f3; max-width: 620px; margin-bottom: 14px; }
+#calyra-editorial .ce-jelly-copy small { display: block; margin-top: 18px; color: #8d8f98; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+@media (max-width: 760px) {
+  #calyra-editorial .ce-jelly { padding-bottom: 72px; }
+  #calyra-editorial .ce-jelly-pic { height: auto; aspect-ratio: 4 / 5; }
+  #calyra-editorial .ce-jelly-pic img { object-position: 22% 50%; }
+  #calyra-editorial .ce-jelly-copy { margin-top: -110px; }
+  #calyra-editorial .ce-jelly-copy p { font-size: 14px; }
+}
 #calyra-editorial .ce-dark-layout { display: grid; grid-template-columns: minmax(0, 53fr) minmax(0, 47fr); gap: 65px; align-items: center; position: relative; z-index: 2; }
 #calyra-editorial .ce-dark-copy .ce-label { color: #e8afc0; }
 #calyra-editorial .ce-dark-copy .ce-h2 { margin: 27px 0 31px; }
@@ -505,6 +525,19 @@
     </div>
   </section>
 
+  <section class="ce-jelly" id="ce-jelly">
+    <div class="ce-jelly-pic">
+      <img src="https://storage.yandexcloud.net/revolution-bio/calyralux/assets/meduza-calyra-lux-kozha-1280.webp" srcset="https://storage.yandexcloud.net/revolution-bio/calyralux/assets/meduza-calyra-lux-kozha-800.webp 800w, https://storage.yandexcloud.net/revolution-bio/calyralux/assets/meduza-calyra-lux-kozha-1280.webp 1280w, https://storage.yandexcloud.net/revolution-bio/calyralux/assets/meduza-calyra-lux-kozha-1920.webp 1920w" sizes="100vw" alt="Медуза и слои кожи — символ клеточного долголетия" loading="lazy" decoding="async" width="1920" height="1080">
+    </div>
+    <div class="ce-wrap ce-jelly-copy">
+      <div class="ce-label">Символ CALYRA LUX 5</div>
+      <h2 class="ce-h2">Код <i>бессмертной медузы</i></h2>
+      <p class="ce-jelly-lead">Бессмертная медуза умеет начинать жизнь заново. Её секрет записан в памяти клеток.</p>
+      <p>У кожи тоже есть свои часы — теломеры: они отсчитывают молодость каждой клетки. CALYRA LUX 5 помогает беречь их ход — через поддержку теломерной защиты кожи.</p>
+      <small>Из медузы в формуле нет ничего — только её идея.</small>
+    </div>
+  </section>
+
   <section class="ce-formula" id="ce-formula">
     <div class="ce-wrap">
       <div class="ce-section-head">
@@ -757,7 +790,7 @@
   }
 
   if (!('IntersectionObserver' in window)) return;
-  var targets = root.querySelectorAll('.ce-statement-top, .ce-statement-bottom, .ce-dark-copy, .ce-package-stage, .ce-section-head, .ce-formula-row, .ce-protocol, .ce-results-title, .ce-study-grid, .ce-result-pair, .ce-recovery, .ce-course, .ce-gallery-main, .ce-gallery-image, .ce-nav-card, .ce-nav-links, .ce-order-panel');
+  var targets = root.querySelectorAll('.ce-statement-top, .ce-statement-bottom, .ce-dark-copy, .ce-jelly-copy, .ce-package-stage, .ce-section-head, .ce-formula-row, .ce-protocol, .ce-results-title, .ce-study-grid, .ce-result-pair, .ce-recovery, .ce-course, .ce-gallery-main, .ce-gallery-image, .ce-nav-card, .ce-nav-links, .ce-order-panel');
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
