@@ -10,13 +10,21 @@
   --wine:#651d2d; --wine-2:#a80b3d; --ink:#1b2936; --sand:#ddd8d1; --sand-soft:#f4f1ed; --rose:#e7acbe; --mist:#a9b1b5;
   --serif:'Prata', Georgia, 'Times New Roman', serif;
   --sans:'Manrope', 'Helvetica Neue', Arial, sans-serif;
-  font-family:var(--sans); color:var(--ink); background:#fff;
+  font-family:var(--sans); color:var(--ink); background:#fff; position:relative;
   font-size:18px; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; overflow-x:clip;
 }
 #calyra-wb *,#calyra-wb *::before,#calyra-wb *::after{box-sizing:border-box;margin:0;padding:0}
 #calyra-wb img{max-width:100%;display:block}
 #calyra-wb a{color:inherit;text-decoration:none}
-#calyra-wb .wb-wrap{max-width:1200px;margin:0 auto;padding:0 24px;position:relative}
+#calyra-wb .wb-wrap{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+/* лёгкий фон из щупалец на всю страницу */
+#calyra-wb .wb-bgtent{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+#calyra-wb .wb-bgtent span{position:absolute;display:block;will-change:transform}
+#calyra-wb .wb-bgtent img{display:block;width:100%;height:auto;max-width:none;opacity:.2;transform-origin:50% 0;animation:wbSway 11s ease-in-out infinite alternate}
+#calyra-wb .wb-bgtent span.is-right img{transform:scaleX(-1);animation-name:wbSwayR}
+#calyra-wb .wb-bgtent span.is-dark img{opacity:.32}
+@keyframes wbSway{from{transform:skewX(-3deg) scaleY(.98)}to{transform:skewX(3deg) scaleY(1.03)}}
+@keyframes wbSwayR{from{transform:scaleX(-1) skewX(-3deg) scaleY(.98)}to{transform:scaleX(-1) skewX(3deg) scaleY(1.03)}}
 #calyra-wb .wb-sec{padding:104px 0;position:relative}
 #calyra-wb h1,#calyra-wb h2,#calyra-wb h3{font-family:var(--serif);font-weight:400;line-height:1.12;color:var(--wine)}
 #calyra-wb h2{font-size:clamp(1.9rem,3.6vw,2.9rem);max-width:22ch}
@@ -58,13 +66,12 @@
 #calyra-wb .wb-hero-art::before{content:"";position:absolute;width:90%;aspect-ratio:1;top:0;border-radius:50%;background:radial-gradient(circle,rgba(231,172,190,.22),rgba(168,11,61,.12) 45%,transparent 70%)}
 #calyra-wb .wb-jelly{position:relative;height:min(66vh,620px);aspect-ratio:1/1;max-width:100%;animation:wbFloat 7s ease-in-out infinite alternate;will-change:transform}
 #calyra-wb .wb-hero-art{z-index:1}
-#calyra-wb .wb-tent{position:absolute;pointer-events:none;max-width:none;height:auto;transform-origin:50% 0;will-change:transform;user-select:none}
-#calyra-wb .wb-tent--hero{width:min(34vw,460px);right:-14%;top:-46%;opacity:.28;filter:blur(1.5px);z-index:-1}
 #calyra-wb .wb-idea{overflow:hidden}
 #calyra-wb .wb-idea>.wb-wrap{position:relative;z-index:1}
-#calyra-wb .wb-tent--idea{width:min(30vw,420px);left:-90px;top:-60px;opacity:.26;filter:blur(1px);z-index:0}
+
 #calyra-wb .wb-jelly img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none}
-#calyra-wb .wb-jelly-img{filter:drop-shadow(0 0 40px rgba(231,172,190,.25))}
+#calyra-wb .wb-jelly-img{filter:drop-shadow(0 0 40px rgba(231,172,190,.25));transform-origin:50% 20%;animation:wbBreath 4.8s ease-in-out infinite}
+@keyframes wbBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.975)}}
 #calyra-wb .wb-jelly .wb-jelly-front{opacity:.6;-webkit-mask-image:linear-gradient(180deg,transparent 36%,#000 46%);mask-image:linear-gradient(180deg,transparent 36%,#000 46%)}
 #calyra-wb .wb-jelly .wb-jelly-syr{inset:auto;left:52%;top:58%;width:44%;height:auto;transform:translate(-50%,-50%) rotate(-78deg);filter:drop-shadow(0 0 16px rgba(231,172,190,.35))}
 @keyframes wbFloat{from{transform:translateY(6px)}to{transform:translateY(-12px)}}
@@ -185,8 +192,6 @@
   #calyra-wb .wb-sec{padding:72px 0}
   #calyra-wb .wb-hero{min-height:0;padding:48px 0 64px}
   #calyra-wb .wb-jelly{height:auto;width:100%}
-  #calyra-wb .wb-tent--hero{width:62vw;right:-30%;top:-30%;opacity:.22}
-  #calyra-wb .wb-tent--idea{width:58vw;left:-26vw;top:-40px;opacity:.28}
   #calyra-wb .wb-brandline{font-size:.7rem;letter-spacing:.14em;margin-bottom:26px}
   #calyra-wb .wb-hero-grid,#calyra-wb .wb-product{grid-template-columns:1fr;gap:40px}
   #calyra-wb .wb-hero-art{max-width:380px;width:100%;margin:0 auto}
@@ -239,11 +244,10 @@
         </div>
       </div>
       <div class="wb-hero-art">
-<img class="wb-tent wb-tent--hero" data-tent="1.2" src="https://storage.yandexcloud.net/revolution-bio/calyralux/webinar/tentacles.webp" alt="" aria-hidden="true" onerror="this.remove()">
-        <div class="wb-jelly" id="wbJelly">
-          <img class="wb-jelly-img" src="https://storage.yandexcloud.net/revolution-bio/calyralux/webinar/frames/jelly-01.webp" onerror="this.onerror=null;this.src='https://storage.yandexcloud.net/revolution-bio/calyralux/webinar/calyra-webinar-jellyfish.png'" alt="Медуза — символ долголетия кожи, и шприц CALYRA LUX 5" fetchpriority="high">
+<div class="wb-jelly" id="wbJelly">
+          <img class="wb-jelly-img" src="https://storage.yandexcloud.net/revolution-bio/calyralux/webinar/calyra-jelly.webp" onerror="this.onerror=null;this.src='https://storage.yandexcloud.net/revolution-bio/calyralux/webinar/calyra-webinar-jellyfish.png'" alt="Медуза — символ долголетия кожи, и шприц CALYRA LUX 5" fetchpriority="high">
           <img class="wb-jelly-syr" src="https://storage.yandexcloud.net/revolution-bio/calyralux/assets/calyra-lux-5-syringe-clear.webp" alt="">
-          <img class="wb-jelly-img wb-jelly-front" src="https://storage.yandexcloud.net/revolution-bio/calyralux/webinar/frames/jelly-01.webp" onerror="this.onerror=null;this.src='https://storage.yandexcloud.net/revolution-bio/calyralux/webinar/calyra-webinar-jellyfish.png'" alt="">
+          <img class="wb-jelly-img wb-jelly-front" src="https://storage.yandexcloud.net/revolution-bio/calyralux/webinar/calyra-jelly.webp" onerror="this.onerror=null;this.src='https://storage.yandexcloud.net/revolution-bio/calyralux/webinar/calyra-webinar-jellyfish.png'" alt="">
         </div>
         <div class="wb-badge"><b>до −30%</b><span>для участников вебинара</span></div>
       </div>
@@ -327,7 +331,6 @@
 
 <!-- ===== 6. О ПРОДУКТЕ ===== -->
 <section class="wb-sec wb-idea">
-  <img class="wb-tent wb-tent--idea" data-tent="1" src="https://storage.yandexcloud.net/revolution-bio/calyralux/webinar/tentacles.webp" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">
   <div class="wb-wrap">
     <span class="wb-kicker">Напомним о продукте</span>
     <h2 style="max-width:none">Код бессмертной медузы</h2>
@@ -371,6 +374,7 @@
   </div>
 </section>
 
+<div class="wb-bgtent" id="wbBgTent" aria-hidden="true"></div>
 <div class="wb-sticky" id="wbSticky"></div>
 </div>
 
@@ -390,6 +394,7 @@ var WB = {
   groupMax: "https://max.ru/join/MvZKA-a70sgIXT3uZ_WWiygnGJ5LJj_FS66-XHkZ7zc",                                                   // ссылка-приглашение в группу MAX
   code: "ВЕБИНАР CALYRA",             // кодовое слово для менеджера
   hours: "Менеджеры на связи по будням с 10:00 до 19:00 по Москве.",
+  tentacles: "https://storage.yandexcloud.net/revolution-bio/calyralux/webinar/tentacles.webp",   // щупальца для фона страницы
   recording: "",                      // ссылка на запись: VK Видео / Rutube (ссылка «для встраивания») или .mp4
   managers: [
     { name: "Отдел продаж",  role: "Революшн Био · CALYRA LUX 5", photo: "",
@@ -471,33 +476,35 @@ var WB = {
       : '<iframe src="'+esc(WB.recording)+'" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
   }
 
-  /* медуза плывёт при прокрутке: кадры + щупальца */
+  /* лёгкий фон из щупалец по всей странице + плавный параллакс */
   (function(){
-    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var base='https://storage.yandexcloud.net/revolution-bio/calyralux/webinar/frames/jelly-';
-    var jelly=root.querySelector('#wbJelly'), imgs=jelly?jelly.querySelectorAll('.wb-jelly-img'):[];
-    var frames=[], loaded=0, N=10, ready=false;
-    function preload(){ for(var i=1;i<=N;i++){ (function(k){ var im=new Image(); im.onload=function(){ if(++loaded===N){ ready=true; update(); } }; im.src=base+(k<10?'0':'')+k+'.webp'; frames.push(im.src); })(i); } }
-    if(document.readyState==='complete') preload(); else addEventListener('load',preload);
-    var tents=root.querySelectorAll('.wb-tent'), last=-1, ticking=false;
-    function update(){
-      ticking=false;
-      var y=window.pageYOffset||0, vh=innerHeight;
-      if(ready && imgs.length){
-        var step=Math.floor(y/38)%(2*N-2), f=step<N?step:2*N-2-step;
-        if(f!==last){ imgs.forEach(function(im){ im.src=frames[f]; }); last=f; }
+    var layer=root.querySelector('#wbBgTent'); if(!layer) return;
+    var src=WB.tentacles, still=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var test=new Image(); test.onload=build; test.src=src;
+    var items=[];
+    function build(){
+      layer.innerHTML=''; items=[];
+      var H=root.offsetHeight, step=innerWidth<860?1100:900, i=0;
+      var darks=[].slice.call(root.querySelectorAll('.wb-hero,.wb-idea')).map(function(d){return [d.offsetTop,d.offsetTop+d.offsetHeight];});
+      for(var y=-120;y<H-300;y+=step,i++){
+        var sp=document.createElement('span'), right=i%2===0, w=innerWidth<860?Math.round(innerWidth*.62):Math.min(440,Math.round(innerWidth*.27));
+        sp.className=right?'is-right':''; sp.style.width=w+'px'; sp.style.top=y+'px';
+        sp.style[right?'right':'left']=(-w*.32)+'px';
+        if(darks.some(function(r){return y+w*.7>r[0]&&y<r[1];})) sp.className+=' is-dark';
+        var im=document.createElement('img'); im.src=src; im.alt=''; im.style.animationDelay=(-i*3.7)+'s'; im.style.animationDuration=(10+i%3*2)+'s';
+        sp.appendChild(im); layer.appendChild(sp); items.push({el:sp,y:y,k:.1+(i%3)*.04});
       }
-      if(jelly){ var r=jelly.getBoundingClientRect(); if(r.bottom>0) jelly.parentNode.style.transform='translateY('+(-y*0.18).toFixed(1)+'px)'; }
-      tents.forEach(function(t){
-        var r=t.getBoundingClientRect(); if(r.bottom<-200||r.top>vh+200) return;
-        var k=parseFloat(t.getAttribute('data-tent'))||1;
-        var p=(vh-r.top)/(vh+r.height);  // 0..1 пока щупальца на экране
-        var sway=Math.sin(p*Math.PI*3)*9*k, lift=(p-.5)*-140*k, stretch=1+Math.sin(p*Math.PI)*.08*k;
-        t.style.transform='translateY('+lift.toFixed(1)+'px) skewX('+sway.toFixed(2)+'deg) scaleY('+stretch.toFixed(3)+')';
-      });
+      update();
     }
-    addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } },{passive:true});
-    update();
+    var tick=false;
+    function update(){
+      tick=false; if(still) return;
+      var sy=pageYOffset||0, top=root.getBoundingClientRect().top+sy;
+      items.forEach(function(it){ var d=(sy+innerHeight/2)-(top+it.y); it.el.style.transform='translate3d(0,'+(-d*it.k).toFixed(1)+'px,0)'; });
+      var art=root.querySelector('.wb-hero-art'); if(art && sy<innerHeight*1.2) art.style.transform='translate3d(0,'+(-sy*.15).toFixed(1)+'px,0)';
+    }
+    addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(update); } },{passive:true});
+    var rt; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ if(test.complete) build(); },300); });
   })();
 
   /* плавная прокрутка */
