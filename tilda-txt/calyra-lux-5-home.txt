@@ -54,10 +54,11 @@
 #calyra-editorial .ce-hero-art { --px: 0; --py: 0; position: relative; z-index: 3; width: min(1080px, 100%); aspect-ratio: 1200 / 630; margin: 26px auto 0; }
 #calyra-editorial .ce-hero-photo, #calyra-editorial .ce-hero-cutout { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 50%; -webkit-mask-image: radial-gradient(ellipse 48% 52% at 50% 52%, #000 56%, transparent 100%); mask-image: radial-gradient(ellipse 48% 52% at 50% 52%, #000 56%, transparent 100%); }
 #calyra-editorial .ce-hero-photo { z-index: 1; transform: translate3d(calc(var(--px) * -4px), calc(var(--py) * -4px), 0); }
-#calyra-editorial .ce-hero-jelly { position: absolute; z-index: 2; right: max(3vw, calc(50% - 690px)); top: 30px; width: clamp(210px, 20vw, 320px); pointer-events: none; }
+#calyra-editorial .ce-hero-jelly { position: absolute; z-index: 2; left: -5%; top: -6%; width: 22%; pointer-events: none; transform: translate3d(calc(var(--px) * -10px), calc(var(--py) * -8px), 0); }
+#calyra-editorial .ce-why { position: absolute; z-index: 7; left: 15%; top: 4%; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.78); border: 1px solid rgba(255,255,255,.95); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 12px 28px rgba(58,40,40,.1); font-size: 12px; color: var(--ce-ink); text-decoration: none; white-space: nowrap; transition: transform .25s, box-shadow .25s; }
+#calyra-editorial .ce-why i { font-style: normal; color: var(--ce-wine); }
+#calyra-editorial .ce-why:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(58,40,40,.14); }
 #calyra-editorial .ce-hero-jelly img { display: block; width: 100%; height: auto; transform-origin: 50% 22%; animation: ceJellyFloat 8s ease-in-out infinite alternate, ceJellyBreath 4.8s ease-in-out infinite; filter: drop-shadow(0 18px 30px rgba(168,11,61,.14)); }
-#calyra-editorial .ce-hero-jelly--far { right: auto; left: max(4vw, calc(50% - 660px)); top: 150px; width: clamp(90px, 8vw, 130px); opacity: .4; filter: blur(1.5px); }
-#calyra-editorial .ce-hero-jelly--far img { animation-duration: 11s, 6s; animation-delay: -3s, -1s; }
 @keyframes ceJellyFloat { from { translate: 0 10px; } to { translate: 0 -14px; } }
 @keyframes ceJellyBreath { 0%, 100% { scale: 1 1; } 50% { scale: 1.025 .975; } }
 #calyra-editorial .ce-hero-cutout { z-index: 3; transform: translate3d(calc(var(--px) * -4px), calc(var(--py) * -4px), 0); pointer-events: none; }
@@ -124,6 +125,11 @@
 #calyra-editorial .ce-jelly-copy .ce-h2 i { color: #e9b6c5; font-weight: 400; }
 #calyra-editorial .ce-jelly-copy p { margin: 0; max-width: 640px; color: #c9cad0; font-size: 15px; line-height: 1.75; }
 #calyra-editorial .ce-jelly-copy p.ce-jelly-lead { font-family: "Prata", Georgia, serif; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.4; color: #f8f6f3; max-width: 620px; margin-bottom: 14px; }
+#calyra-editorial .ce-jelly-why { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; border-top: 1px solid rgba(255,255,255,.17); padding-top: 26px; }
+#calyra-editorial .ce-jelly-why-title { grid-column: 1 / -1; margin-bottom: 18px; color: #e8afc0; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+#calyra-editorial .ce-jelly-step span { display: block; color: #e8afc0; font-size: 10px; margin-bottom: 10px; }
+#calyra-editorial .ce-jelly-step b { display: block; font-family: "Prata", Georgia, serif; font-weight: 400; font-size: 20px; color: #fff; margin-bottom: 8px; }
+#calyra-editorial .ce-jelly-step p { margin: 0; color: #a7a8af; font-size: 13.5px; line-height: 1.65; }
 #calyra-editorial .ce-jelly-copy small { display: block; margin-top: 18px; color: #8d8f98; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
 @media (max-width: 760px) {
   #calyra-editorial .ce-jelly { padding-bottom: 72px; }
@@ -131,6 +137,8 @@
   #calyra-editorial .ce-jelly-pic img { object-position: 22% 50%; }
   #calyra-editorial .ce-jelly-copy { margin-top: -110px; }
   #calyra-editorial .ce-jelly-copy p { font-size: 14px; }
+  #calyra-editorial .ce-jelly-why { grid-template-columns: 1fr; gap: 22px; }
+  #calyra-editorial .ce-jelly-why-title { margin-bottom: 0; }
 }
 #calyra-editorial .ce-dark-layout { display: grid; grid-template-columns: minmax(0, 53fr) minmax(0, 47fr); gap: 65px; align-items: center; position: relative; z-index: 2; }
 #calyra-editorial .ce-dark-copy .ce-label { color: #e8afc0; }
@@ -341,8 +349,8 @@
      in front of the figure instead of being squeezed into a corner. */
   #calyra-editorial .ce-hero-art { width: 100vw; margin: 18px 0 0 calc((100% - 100vw) / 2); aspect-ratio: 1 / 1; }
   #calyra-editorial .ce-hero-photo, #calyra-editorial .ce-hero-cutout { object-position: 47% 50%; }
-  #calyra-editorial .ce-hero-jelly { width: 88px; right: 2px; top: 12px; opacity: .9; }
-  #calyra-editorial .ce-hero-jelly--far { display: none; }
+  #calyra-editorial .ce-hero-jelly { left: -4%; top: 4%; width: 34%; }
+  #calyra-editorial .ce-why { left: auto; right: 4%; top: 2%; font-size: 11px; padding: 7px 12px; }
   #calyra-editorial .ce-hero-points { margin-top: 18px; gap: 8px; }
   #calyra-editorial .ce-hero-point { padding: 14px 12px 14px 30px; border-radius: 14px; }
   #calyra-editorial .ce-hero-point::before { left: 13px; top: 19px; width: 7px; height: 7px; }
@@ -460,8 +468,6 @@
 
 <main id="calyra-editorial" class="ce-loading" data-assets-base="https://storage.yandexcloud.net/revolution-bio/calyralux/assets" aria-label="CALYRA LUX 5 — профессиональный продукт для косметологов">
   <section class="ce-hero">
-    <div class="ce-hero-jelly ce-hero-jelly--far" aria-hidden="true"><img data-asset="calyra-jelly.webp" alt=""></div>
-    <div class="ce-hero-jelly" aria-hidden="true"><img data-asset="calyra-jelly.webp" alt=""></div>
     <div class="ce-wrap ce-hero-layout">
       <div class="ce-hero-copy">
         <div class="ce-label ce-label--wine">JeuDérm · для косметологов</div>
@@ -473,6 +479,8 @@
       <div class="ce-hero-art" data-ce-parallax>
         <img class="ce-hero-photo" data-asset="calyra-hero-product.webp" alt="Упаковка JeuDérm CALYRA LUX 5 и два шприца по 2,5 мл на травертиновой подставке">
         <div class="ce-particles" aria-hidden="true"><i style="--x:58.4%;--s:6px;--c:#bea3ef;--d:12.0s;--w:-12.3s;--dx:14px"></i><i style="--x:69.2%;--s:4px;--c:#74d3da;--d:12.2s;--w:-10.1s;--dx:-15px"></i><i style="--x:37.9%;--s:5px;--c:#c0476f;--d:8.6s;--w:-6.1s;--dx:-15px"></i><i style="--x:55.6%;--s:8px;--c:#ffffff;--d:9.2s;--w:-9.5s;--dx:-6px"></i><i style="--x:42.6%;--s:7px;--c:#bea3ef;--d:8.8s;--w:-10.4s;--dx:-22px"></i><i style="--x:58.2%;--s:5px;--c:#74d3da;--d:8.7s;--w:-12.6s;--dx:-30px"></i><i style="--x:63.8%;--s:5px;--c:#c0476f;--d:12.4s;--w:-3.8s;--dx:28px"></i><i style="--x:55.4%;--s:5px;--c:#ffffff;--d:8.9s;--w:-12.6s;--dx:-18px"></i><i style="--x:70.7%;--s:7px;--c:#bea3ef;--d:9.5s;--w:-4.7s;--dx:-20px"></i><i style="--x:41.2%;--s:4px;--c:#74d3da;--d:9.7s;--w:-10.6s;--dx:5px"></i><i style="--x:57.5%;--s:6px;--c:#c0476f;--d:8.3s;--w:-4.6s;--dx:-12px"></i><i style="--x:61.1%;--s:5px;--c:#ffffff;--d:10.4s;--w:-9.2s;--dx:-27px"></i><i style="--x:71.1%;--s:4px;--c:#bea3ef;--d:12.7s;--w:-4.6s;--dx:-6px"></i><i style="--x:55.8%;--s:7px;--c:#74d3da;--d:9.8s;--w:-7.5s;--dx:-29px"></i><i style="--x:37.7%;--s:5px;--c:#c0476f;--d:11.1s;--w:-12.4s;--dx:-23px"></i><i style="--x:44.9%;--s:7px;--c:#ffffff;--d:9.7s;--w:-4.6s;--dx:1px"></i><i style="--x:63.9%;--s:4px;--c:#bea3ef;--d:10.9s;--w:-10.2s;--dx:-8px"></i><i style="--x:46.7%;--s:7px;--c:#74d3da;--d:12.7s;--w:-1.2s;--dx:-10px"></i></div>
+        <div class="ce-hero-jelly" aria-hidden="true"><img data-asset="calyra-jelly.webp" alt=""></div>
+        <a class="ce-why" href="#ce-jelly">Почему медуза? <i>↓</i></a>
         <img class="ce-hero-cutout" data-asset="calyra-hero-product-cutout.webp" alt="" aria-hidden="true">
         <div class="ce-callouts" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line style="--t:.9s" x1="41" y1="36" x2="28" y2="30"/><line style="--t:1.6s" x1="53.5" y1="40" x2="63" y2="22"/><line style="--t:2.3s" x1="63" y1="67" x2="72" y2="64"/></svg><span class="ce-callout-dot" style="--c:#a80b3d;--t:.9s;left:41%;top:36%"></span><span class="ce-callout-dot" style="--c:#5fc7cf;--t:1.6s;left:53.5%;top:40%"></span><span class="ce-callout-dot" style="--c:#c0476f;--t:2.3s;left:63%;top:67%"></span><div class="ce-callout" style="--t:.9s;right:72%;top:24%"><b>CAP Пептид 5</b><span><em>1000 ppm</em> · клеточный потенциал</span></div><div class="ce-callout" style="--t:1.6s;left:63%;top:15%"><b>Гиалуронат натрия</b><span><em>1%</em> · интенсивное увлажнение</span></div><div class="ce-callout" style="--t:2.3s;left:72%;top:58%"><b>Полинуклеотиды (PN)</b><span><em>2%</em> · обновление кожи</span></div></div>
       </div>
@@ -544,6 +552,12 @@
       <h2 class="ce-h2">Код <i>бессмертной медузы</i></h2>
       <p class="ce-jelly-lead">Бессмертная медуза умеет начинать жизнь заново. Её секрет записан в памяти клеток.</p>
       <p>У кожи тоже есть свои часы — теломеры: они отсчитывают молодость каждой клетки. CALYRA LUX 5 помогает беречь их ход — через поддержку теломерной защиты кожи.</p>
+      <div class="ce-jelly-why">
+        <div class="ce-jelly-why-title">Почему медуза</div>
+        <div class="ce-jelly-step"><span>01</span><b>Природа</b><p>Медуза Turritopsis dohrnii умеет возвращаться к ранней стадии жизни и начинать цикл заново. Поэтому её называют бессмертной.</p></div>
+        <div class="ce-jelly-step"><span>02</span><b>Идея</b><p>Молодость живёт в клетках. Теломеры — защитные «колпачки» на концах хромосом, по ним клетка отсчитывает свой возраст.</p></div>
+        <div class="ce-jelly-step"><span>03</span><b>CALYRA LUX 5</b><p>CAP Пептид 5 поддерживает процессы теломерной защиты, а PN и гиалуронат натрия работают на качество кожи уже после первой процедуры.</p></div>
+      </div>
       <small>Из медузы в формуле нет ничего — только её идея.</small>
     </div>
   </section>
