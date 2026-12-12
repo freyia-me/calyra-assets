@@ -920,6 +920,14 @@ def header(alias):
 <button class="rb-burger" type="button" aria-expanded="false" aria-controls="rb-mnav">Меню</button></div>
 </div><nav class="rb-mnav" id="rb-mnav" aria-label="Мобильное меню">{mob}<a href="{PHONE_HREF}">{PHONE}</a></nav></header>'''
 
+YANDEX_ORG = '34219656720'  # организация в Яндекс Бизнесе: бейдж рейтинга и лента отзывов
+REVIEWS = f'''<style>.rb .rb-revs{{padding:56px 0 64px;border-top:1px solid rgba(54,203,224,.18)}}.rb .rb-revs__grid{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px;align-items:start}}.rb .rb-revs__badge{{display:block;width:150px;height:50px;border:0;margin:0 0 20px}}.rb .rb-revs__feed{{height:600px;border-radius:18px;overflow:hidden;background:#fff}}.rb .rb-revs__feed iframe{{width:100%;height:100%;border:0;display:block}}@media (max-width:820px){{.rb .rb-revs__grid{{grid-template-columns:1fr;gap:24px}}.rb .rb-revs__feed{{height:520px}}}}</style>
+<section class="rb-revs"><div class="rb-wrap"><div class="rb-revs__grid"><div><span class="rb-kicker">Отзывы</span><h2>Что говорят клиенты</h2><hr class="rb-rule">
+<iframe class="rb-revs__badge" src="https://yandex.ru/sprav/widget/rating-badge/{YANDEX_ORG}?type=rating" title="Рейтинг на Яндексе" loading="lazy"></iframe>
+<p class="rb-muted">Отзывы косметологов и пациентов о Революшн Био на Яндекс Картах.</p>
+<div class="rb-btns"><a class="rb-btn" href="https://yandex.ru/maps/org/{YANDEX_ORG}/reviews/" target="_blank" rel="noopener">Все отзывы</a></div></div>
+<div class="rb-revs__feed"><iframe src="https://yandex.ru/maps-reviews-widget/{YANDEX_ORG}?comments" title="Отзывы на Яндекс Картах" loading="lazy"></iframe></div></div></div></section>'''
+
 def footer():
     groups = [(it[0], [(t, h) for t, d, h in it[2]]) for it in MENU if not it[1]]
     groups.insert(2, ('Пациентам', [('Как проходит процедура', '/pacientam'), ('Где пройти процедуру', '/pacientam#voprosy'), ('Задать вопрос', '#popup:feedback')]))
@@ -927,7 +935,8 @@ def footer():
     soc = ''.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in (
         ('Telegram', 'https://t.me/revolutionbio'), ('WhatsApp', 'https://wa.me/79250843090'), ('MAX', MAX_URL),
         ('ВКонтакте', 'https://vk.com/revolutionbio'), ('Дзен', 'https://dzen.ru/revolutionbio')))
-    return f'''<footer class="rb-foot"><div class="rb-wrap">
+    return REVIEWS + f'''
+<footer class="rb-foot"><div class="rb-wrap">
 <div class="rb-fgrid">
 <div class="rb-feat rb-fcard rb-fcard--main"><span class="rb-fcard__t">Связаться с нами</span><a class="rb-fphone" href="{PHONE_HREF}">{PHONE}</a>
 <a href="mailto:{EMAIL}">{EMAIL}</a><span class="rb-muted">Москва, Земляной Вал 7, офис 408</span>
