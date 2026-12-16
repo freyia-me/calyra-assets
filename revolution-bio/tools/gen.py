@@ -1918,7 +1918,7 @@ def build_business():
     video = (f'<div class="rb-biz-video"><iframe src="{BIZ_INTRO_VIDEO}" allow="clipboard-write; autoplay" allowfullscreen loading="lazy" title="Вводный вебинар Revolution Business"></iframe></div>'
              if BIZ_INTRO_VIDEO else
              '<div class="rb-biz-video rb-biz-video--soon"><div><svg viewBox="0 0 24 24" aria-hidden="true">' + ICON['play'] + '</svg>'
-             '<b>Запись вебинара появится здесь</b><span>в открытом доступе</span></div></div>')
+             '<b>Скоро здесь будет запись вебинара</b><span>в открытом доступе</span></div></div>')
     intro = ('<div class="rb-split rb-biz-intro">' + video + '<div>'
              '<span class="rb-biz-lbl">Бесплатно · онлайн · для всех косметологов</span><h3 style="font-size:30px;margin:0 0 12px">«Косметолог 2027. <em>Где ваша точка роста?</em>»</h3>'
              '<div class="rb-rich"><p>Вводная встреча программы: знакомство с форматом Revolution Business и первые практические инструменты.</p>'
