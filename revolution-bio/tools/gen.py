@@ -837,6 +837,15 @@ def css():
 #rb .rb-biz-tag{display:inline-block;margin-top:12px;padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--accent);border:1px solid rgba(54,203,224,.45)}
 #rb .rb-biz-tag--key{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 #rb .rb-steps--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#rb .rb-biz-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#rb .rb-biz-two .rb-feat{padding:34px 32px 30px;display:flex;flex-direction:column}
+#rb .rb-biz-two .rb-feat b{font-size:26px;margin:4px 0 10px}#rb .rb-biz-two .rb-feat p{font-size:16px}
+#rb .rb-biz-two .rb-btns{margin-top:auto;padding-top:22px}
+#rb .rb-biz-n{font-family:var(--serif);font-size:40px;line-height:1;color:var(--accent);margin-bottom:14px}
+#rb .rb-biz-key{border-color:rgba(54,203,224,.55);background:linear-gradient(160deg,rgba(54,203,224,.16),rgba(255,255,255,.03) 50%)}
+#rb .rb-biz-ul{list-style:none;margin:14px 0 0;padding:0}#rb .rb-biz-ul li{position:relative;padding:6px 0 6px 22px;font-size:15px;color:rgba(255,255,255,.85)}
+#rb .rb-biz-ul li::before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+@media (max-width:820px){#rb .rb-biz-two{grid-template-columns:minmax(0,1fr)}#rb .rb-biz-two .rb-feat{padding:26px 22px}#rb .rb-biz-two .rb-feat b{font-size:22px}}
 #rb .rb-biz-lbl{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
 #rb .rb-biz-note{margin-top:22px}
 #rb .rb-biz-sched{list-style:none;margin:0;padding:0;display:grid;gap:18px}
@@ -1839,8 +1848,8 @@ BIZ_REG = 'https://my.mts-link.ru/j/RevolutionBio/businessrongina'  # запис
 # расписание серии: (число, месяц и год, формат, название, описание, запись на МТС Линк или None).
 # Последняя строка без даты — «следующие вебинары»: график обновляется.
 BIZ_SCHEDULE = [
-    ('19', 'декабря 2026', 'Онлайн-вебинар · бесплатно для всех', 'Косметолог 2027. Где ваша точка роста?',
-     'Первая встреча серии: 60 минут на платформе МТС Линк. Программа — ниже на странице.', True),
+    ('19', 'декабря 2026', 'Вводный вебинар · бесплатно для всех косметологов', 'Косметолог 2027. Где ваша точка роста?',
+     'Онлайн, 60 минут, на платформе МТС Линк. Программа — ниже на странице.', True),
     ('11', 'февраля 2027', 'Очная встреча · для клиентов Revolution Bio', 'Семинар по Calyra Lux 5 и первая очная коуч-сессия',
      'Семинар по препарату <a href="/calyra-lux-5">Calyra Lux 5</a> и очная коуч-сессия Revolution Business с Викторией Ронжиной.', False),
 ]
@@ -1856,21 +1865,17 @@ def build_business():
                  f'{crumbs([("Косметологам", "/kosmetologam"), ("Revolution Business", None)])}'
                  '<span class="rb-kicker">Авторская программа Виктории Ронжиной</span>'
                  '<h1>Revolution Business <em>Бизнес-тренинги для косметологов</em></h1><hr class="rb-rule">'
-                 '<div class="rb-lead rb-rich"><p>Серия вебинаров и очных встреч о финансах практики, пациентах, продажах, личном бренде и стратегии. '
-                 'Первый вебинар — «Косметолог 2027. Где ваша точка роста?» — 19 декабря, бесплатно для всех.</p></div>'
-                 '<span class="rb-keys"><span class="is-free">19 декабря — первый вебинар, бесплатно</span><span>Онлайн · МТС Линк</span><span>11 февраля 2027 — очная встреча</span></span>'
-                 f'<div class="rb-btns">{reg(t="Записаться на первый вебинар")}<a class="rb-btn" href="#raspisanie">Расписание</a></div></div>'
+                 f'<div class="rb-btns">{reg(t="Записаться на вводный вебинар")}<a class="rb-btn" href="#seriya">Как устроена программа</a></div></div>'
                  f'<figure class="rb-biz-photo"><img src="{ph("black", 900)}" srcset="{ph("black", 560)} 560w, {ph("black", 900)} 900w" '
                  'sizes="(max-width: 820px) min(78vw, 340px), 400px" width="900" height="1125" alt="Виктория Ронжина" fetchpriority="high">'
                  '<figcaption><b>Revolution Business</b><span>авторская программа</span></figcaption></figure></div></section>')
-    series = ('<p class="rb-lead">Revolution Business — ваш партнёр в профессиональном и бизнес-развитии. Мы помогаем превращать знания в решения, '
-              'решения — в действия, а действия — в результат.</p>'
-              '<ol class="rb-steps rb-steps--3" style="margin-top:28px">'
-              '<li><b>Первый вебинар — для всех</b><p>19 декабря: «Косметолог 2027. Где ваша точка роста?» Бесплатно и онлайн — вы увидите формат и поймёте, что будет дальше.</p><span class="rb-biz-tag">Бесплатно</span></li>'
-              '<li><b>Работа с Revolution Bio</b><p>Вы работаете с препаратами Revolution Bio и делаете регулярные закупки.</p><span class="rb-biz-tag rb-biz-tag--key">Условие участия</span></li>'
-              '<li><b>Вся серия тренингов</b><p>Регулярные встречи по финансам, пациентам, продажам, личному бренду и стратегии — дополнительно к сотрудничеству.</p><span class="rb-biz-tag">Для постоянных клиентов</span></li></ol>'
-              '<div class="rb-panel rb-biz-note"><div class="rb-rich"><p><b>Кто участвует в серии.</b> Следующие тренинги Revolution Business — дополнительное предложение '
-              'для косметологов, которые работают с препаратами Revolution Bio и делают регулярные закупки. Первый вебинар открыт для всех.</p></div></div>')
+    series = ('<div class="rb-biz-two">'
+              '<div class="rb-feat"><span class="rb-biz-n">01</span><span class="rb-biz-lbl">Вводный вебинар</span><b>Знакомство с программой</b>'
+              '<p>Онлайн-вебинар «Косметолог 2027. Где ваша точка роста?».</p><ul class="rb-biz-ul"><li>Участие бесплатное</li><li>Доступен всем косметологам</li><li>Онлайн, на платформе МТС Линк</li></ul>'
+              f'<div class="rb-btns">{reg()}</div></div>'
+              '<div class="rb-feat rb-biz-key"><span class="rb-biz-n">02</span><span class="rb-biz-lbl">Продолжение программы</span><b>Для косметологов, которые работают с продукцией Revolution Bio</b>'
+              '<p>Смешанный формат: онлайн-вебинары и очные тренинги.</p><ul class="rb-biz-ul"><li>Финансы практики и доход</li><li>Пациенты, продажи и коммуникации</li><li>Личный бренд и стратегия</li></ul>'
+              '<div class="rb-btns"><a class="rb-btn" href="/kosmetologam">Стать клиентом Revolution Bio</a></div></div></div>')
     rows = ''.join(f'<li><div class="rb-biz-date"><div><b>{d}</b><span>{m}</span></div></div><div><span class="rb-biz-lbl">{fmt}</span><h3>{t}</h3>'
                    f'<p class="rb-muted">{x}</p>{f"<div class=rb-btns>{reg()}</div>" if r else ""}</div></li>' for d, m, fmt, t, x, r in BIZ_SCHEDULE)
     rows += ('<li><div class="rb-biz-date rb-biz-date--next"><div><b>…</b><span>далее</span></div></div><div><span class="rb-biz-lbl">Онлайн-вебинары серии</span>'
@@ -1922,23 +1927,22 @@ def build_business():
               'косметология — Московский научно-практический центр дерматовенерологии и косметологии (2016)</li></ul></div>'
               '<span class="rb-keys"><span>Дерматовенерология</span><span>Косметология</span><span>Инъекционные и нитевые методики</span><span>Бизнес-коучинг</span></span>'
               f'<div class="rb-btns">{reg()}</div></div></div>')
-    final = ('<section class="rb-sec"><div class="rb-wrap"><div class="rb-panel"><div class="rb-cta"><div><span class="rb-kicker">Первый вебинар бесплатно</span>'
-             '<h2>Начните с вебинара <em>19 декабря</em></h2><p class="rb-muted">Регистрация на первый вебинар — на платформе МТС Линк, бесплатно. '
-             'Следующие встречи серии — для клиентов Revolution Bio, график обновляется.</p></div>'
-             f'<div class="rb-btns">{reg(t="Записаться на 19 декабря")}<a class="rb-btn" href="/kosmetologam">Стать клиентом Revolution Bio</a></div></div>'
-             '<div class="rb-biz-plan"><div><b>1</b><span>19 декабря — бесплатный вебинар для всех</span></div><div><b>2</b><span>Работа с препаратами Revolution Bio и регулярные закупки</span></div>'
-             '<div><b>3</b><span>11 февраля 2027 — очная встреча, дальше — вебинары серии по графику</span></div></div></div></div></section>')
+    final = ('<section class="rb-sec"><div class="rb-wrap"><div class="rb-panel"><div class="rb-cta"><div><span class="rb-kicker">Участие бесплатное</span>'
+             '<h2>Начните с <em>вводного вебинара</em></h2><p class="rb-muted">Участие бесплатное, вебинар доступен всем косметологам. '
+             'Продолжение программы — вебинары и очные тренинги для косметологов, которые работают с продукцией Revolution Bio.</p></div>'
+             f'<div class="rb-btns">{reg(t="Записаться на вводный вебинар")}<a class="rb-btn" href="/kosmetologam">Стать клиентом Revolution Bio</a></div></div>'
+             '</div></div></section>')
     body = ('<div class="rb-biz">' + hero_html
-            + section('Revolution Business', 'Серия бизнес-тренингов <em>для наших постоянных клиентов</em>', series, sid='seriya')
+            + section('Как устроена программа', 'Начните с <em>бесплатного вебинара</em>', series, sid='seriya')
             + section('Расписание', 'Встречи <em>серии</em>', schedule, sid='raspisanie')
-            + section('Первый вебинар · 19 декабря · 60 минут', '«Косметолог 2027. <em>Где ваша точка роста?</em>»', program, sid='programma')
+            + section('Вводный вебинар · 60 минут', '«Косметолог 2027. <em>Где ваша точка роста?</em>»', program, sid='programma')
             + section('Финансовый бизнес-кейс', 'Одинаковая выручка. <em>Разный результат</em>', calc, sid='raschet')
-            + section('Итоги первого вебинара', 'От знаний — <em>к действиям</em>', takeaways)
+            + section('Итоги вводного вебинара', 'От знаний — <em>к действиям</em>', takeaways)
             + section('Автор программы', 'Кто ведёт встречи', author, sid='avtor')
             + final + '</div>')
     page('/revolution-business', 'Revolution Business', body, {
         'title': 'Revolution Business — бизнес-тренинги для косметологов, авторская программа Виктории Ронжиной | Революшн Био',
-        'description': 'Revolution Business — серия бизнес-тренингов для косметологов: финансы практики, пациенты, продажи, личный бренд, стратегия. Первый вебинар — 19 декабря, бесплатно. Очная встреча — 11 февраля 2027.',
+        'description': 'Revolution Business — авторская программа бизнес-тренингов Виктории Ронжиной для косметологов. Вводный вебинар — бесплатно для всех косметологов, продолжение — вебинары и очные тренинги для клиентов Revolution Bio.',
         'keywords': 'Revolution Business, бизнес-тренинг для косметологов, вебинар для косметологов, Виктория Ронжина, доход косметолога, Революшн Био'})
 
 
