@@ -12,6 +12,11 @@ r.querySelectorAll('.rb-dd').forEach(function(d){var t=d.querySelector('.rb-nav_
   d.classList.toggle('is-open',o);t.setAttribute('aria-expanded',String(o));});});
 document.addEventListener('click',function(){r.querySelectorAll('.rb-dd.is-open').forEach(function(x){x.classList.remove('is-open');x.querySelector('.rb-nav__top').setAttribute('aria-expanded','false');});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')r.querySelectorAll('.rb-dd.is-open').forEach(function(x){x.classList.remove('is-open');x.querySelector('.rb-nav__top').setAttribute('aria-expanded','false');});});
+r.querySelectorAll('[data-rb-calc]').forEach(function(f){var v=function(n){return parseFloat((f.querySelector('[name='+n+']').value||'').replace(/[^\d.,]/g,'').replace(',','.'))||0;},o=f.querySelector('[data-out]'),h=f.querySelector('[data-hint]'),
+ fmt=function(x){return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');};
+ function calc(){var rv=v('rev'),ex=v('exp'),hr=v('hrs');if(!hr){o.textContent='—';h.textContent='Укажите рабочие часы в месяц';return;}var x=(rv-ex)/hr;o.textContent=fmt(x)+' ₽';
+  h.textContent=x<0?'Расходы больше выручки: практика работает в минус':'Доход за час = (выручка − расходы) ÷ рабочие часы';}
+ f.addEventListener('input',calc);f.addEventListener('submit',function(e){e.preventDefault();});calc();});
 r.querySelectorAll('.rb-feat').forEach(function(c){c.addEventListener('pointermove',function(e){var b=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-b.left)+'px');c.style.setProperty('--my',(e.clientY-b.top)+'px');});});
 var fw=r.querySelector('.rb-flow');if(fw){var fs=fw.querySelector('svg'),fb=fw.querySelector('.rb-flow__base'),fl=fw.querySelector('.rb-flow__lit'),fdot=fw.querySelector('.rb-flow__dot'),FL=0,FH=1,ft=false;
  function fdraw(){var W=P.clientWidth,mn=P.querySelector('main'),H=mn?mn.offsetTop+mn.offsetHeight:P.scrollHeight,st=Math.max(760,innerHeight*.95),a=W*.06,b=W*.94,x=W*.72,y=0,k=0,d;

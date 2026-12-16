@@ -108,6 +108,7 @@ MENU = [
     ('Для профессионалов', None, [
         ('Косметологам', 'Скидки, система лояльности, заказ', '/kosmetologam'),
         ('Обучение и вебинары', 'Вебинары по вторникам, записи', '/kosmetologam#obuchenie'),
+        ('Revolution Business', 'Бизнес-тренинги для косметологов', '/revolution-business'),
         ('Стать дистрибьютором', 'Партнёрство в вашем регионе', '/distributor')]),
     ('Для пациентов', '/pacientam'),
     ('О компании', None, [
@@ -364,7 +365,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
          '<noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet"></noscript>')
 
 def css():
-    deco = img('index.html', 'images/custom/inner_bg.png', 1200, 70)
+    deco = img('index.html', 'images/custom/inner_bg.png', 1200, 70) or f'{MEDIA}/img/inner-bg-0a67eb.webp'
     return """<style>
 #rb{--bg:#2b3035;--bg-2:#33393e;--glass:rgba(255,255,255,.055);--glass-2:rgba(255,255,255,.09);--line:rgba(255,255,255,.12);--ink:#fff;--muted:rgba(255,255,255,.7);
   --accent:#36cbe0;--accent-ink:#0d262b;--glow:rgba(54,203,224,.35);--r:18px;--r-sm:12px;
@@ -822,6 +823,61 @@ def css():
 #rb .rb-stat__num--txt{white-space:normal;font-size:clamp(28px,2.6vw,38px);line-height:1.15;padding-right:22px}
 #rb .rb-stat__num small{font-size:.46em;margin-left:.25em;letter-spacing:.04em;color:rgba(143,240,255,.85)}
 #rb .rb-stat__txt{color:var(--muted);font-size:14.5px;line-height:1.5}
+/* Revolution Business */
+#rb .rb-biz h1 em,#rb .rb-biz h2 em,#rb .rb-biz h3 em{font-style:normal;color:var(--accent)}
+#rb .rb-biz-hero .rb-wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,400px)}
+#rb .rb-biz-photo{position:relative;margin:0;border-radius:28px;overflow:hidden;border:1px solid rgba(54,203,224,.35);box-shadow:0 40px 80px -40px rgba(0,0,0,.8),0 0 40px rgba(54,203,224,.12)}
+#rb .rb-biz-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+#rb .rb-biz-photo figcaption{position:absolute;left:16px;bottom:16px;padding:10px 16px;border-radius:16px;background:rgba(30,34,38,.78);backdrop-filter:blur(8px);border:1px solid rgba(54,203,224,.35)}
+#rb .rb-biz-photo figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1;color:var(--accent)}
+#rb .rb-biz-photo figcaption span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#rb .rb-biz .rb-keys{margin-top:18px}#rb .rb-biz .rb-keys span{font-size:13px;padding:6px 13px}
+#rb .rb-biz .rb-keys .is-free{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+#rb .rb-biz-tag{display:inline-block;margin-top:12px;padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--accent);border:1px solid rgba(54,203,224,.45)}
+#rb .rb-biz-tag--key{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#rb .rb-steps--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#rb .rb-biz-lbl{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+#rb .rb-biz-note{margin-top:22px}
+#rb .rb-biz-event{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center}
+#rb .rb-biz-date{width:170px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;border:1px solid rgba(54,203,224,.55);box-shadow:0 0 0 10px rgba(54,203,224,.06),0 0 40px rgba(54,203,224,.25);background:radial-gradient(closest-side,rgba(54,203,224,.18),transparent)}
+#rb .rb-biz-date b{display:block;font-family:var(--serif);font-weight:400;font-size:64px;line-height:1;color:var(--accent)}
+#rb .rb-biz-date span{font-size:13px;color:var(--muted)}
+#rb .rb-biz-event .rb-feats{margin-top:22px}
+#rb .rb-biz-quote{margin:34px 0 0;font-family:var(--serif);font-size:clamp(20px,2.2vw,28px);line-height:1.4;max-width:820px}
+#rb .rb-biz-quote small{display:block;margin-top:8px;font-family:var(--sans);font-size:13px;color:var(--muted)}
+#rb .rb-biz-table{width:100%;border-collapse:collapse;font-size:15px}
+#rb .rb-biz-table th,#rb .rb-biz-table td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+#rb .rb-biz-table th{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+#rb .rb-biz-table td+td{white-space:nowrap}
+#rb .rb-biz-table tr:last-child td{font-weight:600;color:#fff;border-bottom:0}
+#rb .rb-biz-table tr:last-child td:last-child{color:var(--accent)}
+#rb .rb-biz-x{display:flex;align-items:center;gap:16px;margin-top:22px}
+#rb .rb-biz-x b{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1;color:var(--accent)}
+#rb .rb-biz-x p{margin:0;color:var(--muted);font-size:14.5px}
+#rb .rb-biz-calc h3{font-size:24px;margin:0 0 18px}
+#rb .rb-biz-calc label{display:block;font-size:13px;color:var(--muted);margin-bottom:14px}
+#rb .rb-biz-calc input{display:block;width:100%;margin-top:6px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font:inherit;font-size:17px}
+#rb .rb-biz-calc input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(54,203,224,.18)}
+#rb .rb-biz-res{margin-top:8px;padding:18px 20px;border-radius:18px;border:1px solid rgba(54,203,224,.35);background:rgba(54,203,224,.08)}
+#rb .rb-biz-res small{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+#rb .rb-biz-res b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.15;color:#fff;margin:4px 0}
+#rb .rb-biz-res span{font-size:13px;color:var(--muted)}
+#rb .rb-biz-photos{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
+#rb .rb-biz-photos figure{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+#rb .rb-biz-photos figure:first-child{grid-row:span 2}
+#rb .rb-biz-photos img{display:block;width:100%;height:100%;object-fit:cover}
+#rb .rb-biz-role{color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.06em;margin:-4px 0 14px}
+#rb .rb-biz-plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+#rb .rb-biz-plan div{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:16px;border:1px solid var(--line);font-size:14px;color:var(--muted)}
+#rb .rb-biz-plan b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-size:14px}
+@media (max-width:900px){#rb .rb-steps--3,#rb .rb-biz-plan{grid-template-columns:minmax(0,1fr)}#rb .rb-biz-event{grid-template-columns:minmax(0,1fr);gap:24px}#rb .rb-biz-date{width:140px}#rb .rb-biz-date b{font-size:52px}}
+@media (max-width:820px){#rb .rb-biz-hero .rb-wrap{grid-template-columns:minmax(0,1fr)}#rb .rb-biz-photo{width:min(78%,340px);justify-self:center;order:-1}}
+#rb .rb-biz-note{padding:26px 32px}
+@media (max-width:640px){#rb .rb-biz .rb-feats--3{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#rb .rb-biz .rb-feats--3 .rb-feat{padding:18px 14px}
+  #rb .rb-biz .rb-feats--3 .rb-feat svg{width:40px;height:40px;padding:10px;margin-bottom:12px}#rb .rb-biz .rb-feats--3 .rb-feat b{font-size:17px;overflow-wrap:anywhere}#rb .rb-biz .rb-feats--3 .rb-feat p{font-size:13.5px}
+  #rb .rb-biz-note{padding:20px 18px}}
+@media (max-width:520px){#rb .rb-biz-table{table-layout:fixed}#rb .rb-biz-table th:first-child{width:36%}
+  #rb .rb-biz-table th,#rb .rb-biz-table td{padding:10px 6px;font-size:13px}#rb .rb-biz-table th{font-size:10px;letter-spacing:.06em}#rb .rb-biz-table td+td{white-space:normal}#rb .rb-biz-res b{font-size:34px}}
 #rb .rb-adv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:30px 0 50px;text-align:center}
 #rb .rb-adv figure{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:30px 20px}
 #rb .rb-adv img{width:72px;height:72px;object-fit:contain;margin:0 auto 14px}
@@ -936,7 +992,7 @@ def header(alias):
 
 def footer():
     # в подвале короткие подписи: на телефоне карточки идут по две в ряд, и каждая ссылка должна влезать в строку
-    short = {'Для профессионалов': 'Профессионалам', 'Обучение и вебинары': 'Обучение', 'Стать дистрибьютором': 'Дистрибьюторам'}
+    short = {'Для профессионалов': 'Профессионалам', 'Обучение и вебинары': 'Обучение', 'Revolution Business': 'Бизнес‑тренинги', 'Стать дистрибьютором': 'Дистрибьюторам'}
     groups = [(short.get(it[0], it[0]), [(short.get(t, t), h) for t, d, h in it[2]]) for it in MENU if not it[1]]
     groups.insert(2, ('Пациентам', [('О процедурах', '/pacientam'), ('Где пройти', '/pacientam#voprosy'), ('Задать вопрос', '#popup:feedback')]))
     cols = ''.join(f'<div class="rb-feat rb-fcard"><span class="rb-fcard__t">{t}</span>' + ''.join(f'<a href="{h}">{n}</a>' for n, h in links) + '</div>' for t, links in groups)
@@ -969,6 +1025,11 @@ r.querySelectorAll('.rb-dd').forEach(function(d){var t=d.querySelector('.rb-nav_
   d.classList.toggle('is-open',o);t.setAttribute('aria-expanded',String(o));});});
 document.addEventListener('click',function(){r.querySelectorAll('.rb-dd.is-open').forEach(function(x){x.classList.remove('is-open');x.querySelector('.rb-nav__top').setAttribute('aria-expanded','false');});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')r.querySelectorAll('.rb-dd.is-open').forEach(function(x){x.classList.remove('is-open');x.querySelector('.rb-nav__top').setAttribute('aria-expanded','false');});});
+r.querySelectorAll('[data-rb-calc]').forEach(function(f){var v=function(n){return parseFloat((f.querySelector('[name='+n+']').value||'').replace(/[^\\d.,]/g,'').replace(',','.'))||0;},o=f.querySelector('[data-out]'),h=f.querySelector('[data-hint]'),
+ fmt=function(x){return Math.round(x).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g,'\u00a0');};
+ function calc(){var rv=v('rev'),ex=v('exp'),hr=v('hrs');if(!hr){o.textContent='—';h.textContent='Укажите рабочие часы в месяц';return;}var x=(rv-ex)/hr;o.textContent=fmt(x)+'\u00a0₽';
+  h.textContent=x<0?'Расходы больше выручки: практика работает в минус':'Доход за час = (выручка − расходы) ÷ рабочие часы';}
+ f.addEventListener('input',calc);f.addEventListener('submit',function(e){e.preventDefault();});calc();});
 r.querySelectorAll('.rb-feat').forEach(function(c){c.addEventListener('pointermove',function(e){var b=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-b.left)+'px');c.style.setProperty('--my',(e.clientY-b.top)+'px');});});
 var fw=r.querySelector('.rb-flow');if(fw){var fs=fw.querySelector('svg'),fb=fw.querySelector('.rb-flow__base'),fl=fw.querySelector('.rb-flow__lit'),fdot=fw.querySelector('.rb-flow__dot'),FL=0,FH=1,ft=false;
  function fdraw(){var W=P.clientWidth,mn=P.querySelector('main'),H=mn?mn.offsetTop+mn.offsetHeight:P.scrollHeight,st=Math.max(760,innerHeight*.95),a=W*.06,b=W*.94,x=W*.72,y=0,k=0,d;
@@ -1771,26 +1832,115 @@ def build_article(rel, alias):
     page(alias, d['title'], body, seo_of(s, d['title']))
 
 
+BIZ_REG = 'https://my.mts-link.ru/j/RevolutionBio/businessrongina'  # запись на вебинар (МТС Линк)
+
+
+def build_business():
+    """Revolution Business — серия бизнес-тренингов Виктории Ронжиной (по материалам из ПЕРЕДАЧА.md)"""
+    ph = lambda f, w: img('index.html', f'source/revolution-business/ronzhina-{f}.webp', w, 80)
+    reg = lambda cls='rb-btn rb-btn--fill', t='Записаться на вебинар': f'<a class="{cls}" href="{BIZ_REG}" target="_blank" rel="noopener">{t}</a>'
+    hero_html = (f'<section class="rb-hero rb-hero--art rb-biz-hero"><div class="rb-wrap"><div>'
+                 f'{crumbs([("Косметологам", "/kosmetologam"), ("Revolution Business", None)])}'
+                 '<span class="rb-kicker">Revolution Business · онлайн-вебинар</span>'
+                 '<h1>Косметолог 2027. <em>Где ваша точка роста?</em></h1><hr class="rb-rule">'
+                 '<div class="rb-lead rb-rich"><p>Авторская программа Виктории Ронжиной — первая встреча новой серии бизнес-тренингов для косметологов.</p></div>'
+                 '<span class="rb-keys"><span class="is-free">Бесплатно для всех</span><span>Онлайн · МТС Линк</span><span>60 минут</span><span>Очно — 11 февраля 2027</span></span>'
+                 f'<div class="rb-btns">{reg()}<a class="rb-btn" href="#seriya">Как устроена серия</a></div></div>'
+                 f'<figure class="rb-biz-photo"><img src="{ph("black", 900)}" srcset="{ph("black", 560)} 560w, {ph("black", 900)} 900w" '
+                 'sizes="(max-width: 820px) min(78vw, 340px), 400px" width="900" height="1125" alt="Виктория Ронжина" fetchpriority="high">'
+                 '<figcaption><b>2027</b><span>стратегия роста</span></figcaption></figure></div></section>')
+    series = ('<p class="rb-lead">Revolution Business — ваш партнёр в профессиональном и бизнес-развитии. Мы помогаем превращать знания в решения, '
+              'решения — в действия, а действия — в результат.</p>'
+              '<ol class="rb-steps rb-steps--3" style="margin-top:28px">'
+              '<li><b>Первый вебинар — для всех</b><p>«Косметолог 2027. Где ваша точка роста?» Бесплатно и онлайн: вы увидите формат и поймёте, что будет дальше.</p><span class="rb-biz-tag">Бесплатно</span></li>'
+              '<li><b>Работа с Revolution Bio</b><p>Вы работаете с препаратами Revolution Bio и делаете регулярные закупки.</p><span class="rb-biz-tag rb-biz-tag--key">Условие участия</span></li>'
+              '<li><b>Вся серия тренингов</b><p>Регулярные встречи по финансам, пациентам, продажам, личному бренду и стратегии — дополнительно к сотрудничеству.</p><span class="rb-biz-tag">Для постоянных клиентов</span></li></ol>'
+              '<div class="rb-panel rb-biz-note"><div class="rb-rich"><p><b>Кто участвует в серии.</b> Следующие тренинги Revolution Business — дополнительное предложение '
+              'для косметологов, которые работают с препаратами Revolution Bio и делают регулярные закупки. Первый вебинар открыт для всех.</p></div></div>')
+    event = ('<section class="rb-sec" id="ochno" style="padding-top:0"><div class="rb-wrap"><div class="rb-panel rb-biz-event">'
+             '<div class="rb-biz-date"><div><b>11</b><span>февраля 2027</span></div></div><div>'
+             '<span class="rb-kicker">Первая очная встреча 2027</span><h2>Семинар и первая <em>очная коуч-сессия</em></h2>'
+             '<p class="rb-muted">Первая очная встреча Revolution Business в 2027 году — для клиентов Revolution Bio.</p>'
+             + feats([(ICON['flask'], '<a href="/calyra-lux-5">Calyra Lux 5</a>', 'Семинар по препарату Calyra Lux 5: CAP Пептид 5, PN и гиалуронат натрия в одном шприце.'),
+                      (ICON['users'], 'Очная коуч-сессия Revolution Business', 'С Викторией Ронжиной, для клиентов Revolution Bio.')], cols=2)
+             + '</div></div></div></section>')
+    prog = [('Опрос', 'Что сегодня ограничивает ваш рост?', 'Пациенты, доход, уверенность, направление развития, усталость или система в работе.'),
+            ('Тренды 2027', 'К чему готовиться косметологу', 'Более рациональный выбор пациентов, больше информации до визита и запрос на доверие.'),
+            ('Кейс с консультации', 'Пациентка уже спросила у нейросети', 'В чём ваша профессиональная ценность: оценка, объяснение показаний и рисков, ответственность, сопровождение.'),
+            ('Диагностика', 'Где находятся ваши деньги?', 'Шесть показателей практики по шкале от 0 до 10: от привлечения пациентов до обоснованности расходов.'),
+            ('Финансовый кейс', 'Одинаковая выручка. Разный результат', 'Считаем доход за рабочий час — главный показатель, который часто никто не проверяет.'),
+            ('Взгляд пациента', 'Почему пациент должен выбрать именно вас?', 'Формула позиционирования: кому вы помогаете, с чем работаете и в чём особенность вашего подхода.'),
+            ('Внутренние ограничения', 'Что мешает сделать следующий шаг?', 'Коучинговые вопросы и ресурсная практика с метафорическими картами.'),
+            ('Личный контракт', 'Моя стратегия на 2027 год', 'Цель, точка А, ресурсы, решение, план на 30 дней и первые 72 часа.')]
+    program = ('<p class="rb-lead">Не лекция, а рабочая встреча: опросы, разбор кейсов и практические задания, которые вы делаете прямо по ходу.</p>'
+               '<ol class="rb-steps" style="margin-top:28px">' + ''.join(f'<li><span class="rb-biz-lbl">{esc(l)}</span><b>{esc(t)}</b><p>{esc(x)}</p></li>' for l, t, x in prog) + '</ol>'
+               '<p class="rb-biz-quote">«Больше работать — не всегда означает больше зарабатывать».<small>Из финансового кейса вебинара</small></p>')
+    rows = [('Выручка', '400 000 ₽', '400 000 ₽'), ('Расходы', '250 000 ₽', '160 000 ₽'), ('Рабочее время', '160 часов', '100 часов'),
+            ('Остаток после расходов', '150 000 ₽', '240 000 ₽'), ('Доход за рабочий час', '938 ₽', '2 400 ₽')]
+    field = lambda n, lab, val: f'<label>{lab}<input name="{n}" type="text" inputmode="numeric" value="{val}" autocomplete="off"></label>'
+    calc = ('<div class="rb-split"><div><table class="rb-biz-table"><thead><tr><th>Показатель</th><th>Косметолог А</th><th>Косметолог Б</th></tr></thead><tbody>'
+            + ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in rows) + '</tbody></table>'
+            '<p class="rb-muted" style="font-size:13px;margin-top:12px">Цифры приведены в качестве учебного примера.</p>'
+            '<div class="rb-biz-x"><b>×2,5</b><p>столько приносит час работы косметолога Б при той же выручке</p></div></div>'
+            '<form class="rb-panel rb-biz-calc" data-rb-calc novalidate><h3>Рассчитайте <em>свой рабочий час</em></h3>'
+            + field('rev', 'Выручка за месяц, ₽', '400 000') + field('exp', 'Все расходы за месяц, ₽', '160 000') + field('hrs', 'Рабочих часов в месяц', '100')
+            + '<div class="rb-biz-res" aria-live="polite"><small>Доход за рабочий час</small><b data-out>2 400 ₽</b><span data-hint>Доход за час = (выручка − расходы) ÷ рабочие часы</span></div></form></div>')
+    takeaways = feats([(ICON['search'], 'Точка роста', 'Понимание, что сейчас сдерживает практику.'),
+                       (ICON['star'], 'Ваша ценность', 'Осознание своей профессиональной ценности: за что пациенты выбирают именно вас.'),
+                       (ICON['heart'], 'Внутренние ресурсы', 'Понимание, на что можно опереться.'),
+                       (ICON['chat'], 'Индивидуальное решение', 'Своё решение для развития, а не общий совет.'),
+                       (ICON['stairs'], 'Стратегия на 2027 год', 'Основа плана на год.'),
+                       (ICON['doc'], 'План первых действий', 'Конкретные шаги на 30 дней и первые 72 часа.')], cols=3)
+    topics = ('<h3 style="margin-top:44px">Темы <em>следующих встреч серии</em></h3><span class="rb-keys">'
+              + ''.join(f'<span>{t}</span>' for t in ('Финансовая грамотность косметолога', 'Привлечение и удержание пациентов', 'Психология продаж и коммуникаций',
+                                                     'Личный бренд и позиционирование', 'Профессиональная уверенность', 'Искусственный интеллект', 'Стратегическое планирование'))
+              + '</span>')
+    author = ('<div class="rb-split"><div class="rb-biz-photos">'
+              f'<figure><img src="{ph("doctor", 600)}" width="600" height="750" alt="Виктория Ронжина, врач-дерматолог, косметолог" loading="lazy"></figure>'
+              f'<figure><img src="{ph("portrait", 480)}" width="480" height="600" alt="Портрет Виктории Ронжиной" loading="lazy"></figure>'
+              f'<figure><img src="{ph("white", 480)}" width="480" height="600" alt="Виктория Ронжина" loading="lazy"></figure></div>'
+              '<div><h3 style="font-size:30px;margin:0 0 8px">Виктория Ронжина</h3><p class="rb-biz-role">Врач-дерматолог, косметолог, тренер, бизнес-коуч</p>'
+              '<div class="rb-rich"><p>Автор программы Revolution Business. Соединяет врачебный опыт и бизнес-коучинг, чтобы помочь косметологу увидеть свою точку роста '
+              'и превратить её в план действий.</p></div>'
+              '<span class="rb-keys"><span>Дерматология</span><span>Косметология</span><span>Бизнес-коучинг</span><span>Тренинги</span></span>'
+              f'<div class="rb-btns">{reg()}</div></div></div>')
+    final = ('<section class="rb-sec"><div class="rb-wrap"><div class="rb-panel"><div class="rb-cta"><div><span class="rb-kicker">Первый вебинар бесплатно</span>'
+             '<h2>Найдите свою <em>точку опоры</em> на 2027 год</h2><p class="rb-muted">Регистрация на вебинар — на платформе МТС Линк. '
+             'Участие в следующих встречах серии — для клиентов Revolution Bio.</p></div>'
+             f'<div class="rb-btns">{reg()}<a class="rb-btn" href="/kosmetologam">Стать клиентом Revolution Bio</a></div></div>'
+             '<div class="rb-biz-plan"><div><b>1</b><span>Бесплатный вебинар для всех</span></div><div><b>2</b><span>Работа с препаратами Revolution Bio и регулярные закупки</span></div>'
+             '<div><b>3</b><span>Очная коуч-сессия 11 февраля 2027 вместе с семинаром по Calyra Lux 5</span></div></div></div></div></section>')
+    body = ('<div class="rb-biz">' + hero_html
+            + section('Revolution Business', 'Серия бизнес-тренингов <em>для наших постоянных клиентов</em>', series, sid='seriya')
+            + event
+            + section('Программа вебинара · 60 минут', 'Что будет <em>на первой встрече</em>', program, sid='programma')
+            + section('Финансовый бизнес-кейс', 'Одинаковая выручка. <em>Разный результат</em>', calc, sid='raschet')
+            + section('Итоги встречи', 'От знаний — <em>к действиям</em>', takeaways + topics)
+            + section('Автор программы', 'Кто ведёт встречи', author, sid='avtor')
+            + final + '</div>')
+    page('/revolution-business', 'Revolution Business', body, {
+        'title': 'Revolution Business — бизнес-тренинги для косметологов | Революшн Био',
+        'description': 'Косметолог 2027: где ваша точка роста? Бесплатный онлайн-вебинар Виктории Ронжиной и серия бизнес-тренингов Revolution Business для клиентов Revolution Bio. Очная встреча — 11 февраля 2027.',
+        'keywords': 'Revolution Business, бизнес-тренинг для косметологов, вебинар для косметологов, Виктория Ронжина, доход косметолога, Революшн Био'})
+
+
 ABOUT_STATS = [('с 2022', 'года на рынке'), ('15 000', 'клиентов в нашей базе'), ('5', 'инновационных технологий: пептиды, экзосомы, PN, PDRN, CAP Пептид 5'), ('ISO · GMP', 'стандарты производства')]
 WARN_SEC = f'<div class="rb-wrap">{WARN}</div>'
 
 JD = jd_products()
 RJ = rj_products()
-build_home()
-build_jeuderm(JD)
-build_rejusome(RJ)
-build_calyra()
-build_pdrn()
-build_kosmetologam()
-build_pacientam()
-build_about()
-build_proizvoditel()
-build_distributor()
-build_contacts()
-build_404()
-build_article('policy.html', '/policy')
-build_article('soglasie.html', '/soglasie')
-build_header_footer()
+ONLY = {x for a in sys.argv[5:] if a.startswith('--only=') for x in a[7:].split(',')}
+for key, build in [('home', build_home), ('jeuderm', lambda: build_jeuderm(JD)), ('rejusome', lambda: build_rejusome(RJ)),
+                   ('calyra-lux-5', build_calyra), ('crystal-pdrn', build_pdrn), ('kosmetologam', build_kosmetologam),
+                   ('pacientam', build_pacientam), ('about', build_about), ('proizvoditel', build_proizvoditel),
+                   ('distributor', build_distributor), ('kontakty', build_contacts), ('404', build_404),
+                   ('policy', lambda: build_article('policy.html', '/policy')), ('soglasie', lambda: build_article('soglasie.html', '/soglasie')),
+                   ('revolution-business', build_business), ('header-footer', build_header_footer)]:
+    if not ONLY or key in ONLY:
+        build()
+if ONLY:  # частичная сборка: редиректы и список SEO собираются только полной сборкой
+    json.dump({'pages': [s[0] for s in SEO], 'images': len(IMAGES)}, sys.stdout, ensure_ascii=False)
+    sys.exit(0)
 
 # ---------------------------------------------------------------- редиректы со старого сайта и SEO
 def old_url(rel):
