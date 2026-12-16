@@ -862,10 +862,8 @@ def css():
 #rb .rb-biz-res small{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 #rb .rb-biz-res b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.15;color:#fff;margin:4px 0}
 #rb .rb-biz-res span{font-size:13px;color:var(--muted)}
-#rb .rb-biz-photos{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
-#rb .rb-biz-photos figure{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
-#rb .rb-biz-photos figure:first-child{grid-row:span 2}
-#rb .rb-biz-photos img{display:block;width:100%;height:100%;object-fit:cover}
+#rb .rb-biz-author{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:center}
+@media (max-width:820px){#rb .rb-biz-author{grid-template-columns:minmax(0,1fr)}#rb .rb-biz-author .rb-biz-photo{width:min(86%,360px);justify-self:center}}
 #rb .rb-biz-role{color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.06em;margin:-4px 0 14px}
 #rb .rb-biz-plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
 #rb .rb-biz-plan div{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:16px;border:1px solid var(--line);font-size:14px;color:var(--muted)}
@@ -1833,6 +1831,8 @@ def build_article(rel, alias):
 
 
 BIZ_REG = 'https://my.mts-link.ru/j/RevolutionBio/businessrongina'  # запись на вебинар (МТС Линк)
+# фото в блоке «Автор программы» — одно, на выбор Виктории: doctor, portrait, white или black
+BIZ_AUTHOR_PHOTO = ('doctor', 'Виктория Ронжина, врач-дерматолог, косметолог')
 
 
 def build_business():
@@ -1895,14 +1895,17 @@ def build_business():
               + ''.join(f'<span>{t}</span>' for t in ('Финансовая грамотность косметолога', 'Привлечение и удержание пациентов', 'Психология продаж и коммуникаций',
                                                      'Личный бренд и позиционирование', 'Профессиональная уверенность', 'Искусственный интеллект', 'Стратегическое планирование'))
               + '</span>')
-    author = ('<div class="rb-split"><div class="rb-biz-photos">'
-              f'<figure><img src="{ph("doctor", 600)}" width="600" height="750" alt="Виктория Ронжина, врач-дерматолог, косметолог" loading="lazy"></figure>'
-              f'<figure><img src="{ph("portrait", 480)}" width="480" height="600" alt="Портрет Виктории Ронжиной" loading="lazy"></figure>'
-              f'<figure><img src="{ph("white", 480)}" width="480" height="600" alt="Виктория Ронжина" loading="lazy"></figure></div>'
-              '<div><h3 style="font-size:30px;margin:0 0 8px">Виктория Ронжина</h3><p class="rb-biz-role">Врач-дерматолог, косметолог, тренер, бизнес-коуч</p>'
+    af, alt = BIZ_AUTHOR_PHOTO
+    author = ('<div class="rb-split rb-biz-author">'
+              f'<figure class="rb-biz-photo"><img src="{ph(af, 600)}" width="600" height="750" alt="{esc(alt)}" loading="lazy"></figure>'
+              '<div><h3 style="font-size:30px;margin:0 0 8px">Виктория Юрьевна Ронжина</h3><p class="rb-biz-role">Врач-дерматовенеролог, косметолог, тренер, бизнес-коуч</p>'
               '<div class="rb-rich"><p>Автор программы Revolution Business. Соединяет врачебный опыт и бизнес-коучинг, чтобы помочь косметологу увидеть свою точку роста '
-              'и превратить её в план действий.</p></div>'
-              '<span class="rb-keys"><span>Дерматология</span><span>Косметология</span><span>Бизнес-коучинг</span><span>Тренинги</span></span>'
+              'и превратить её в план действий.</p><ul>'
+              '<li>Руководитель отделения косметологии и дерматологии Oria Clinic (Москва)</li>'
+              '<li>Тренер учебного центра Revolution Bio по инъекционным и нитевым методикам</li>'
+              '<li>МГМСУ им. А. И. Евдокимова (2014); дерматовенерология — ЦГМА Управления делами Президента РФ (2016); '
+              'косметология — Московский научно-практический центр дерматовенерологии и косметологии (2016)</li></ul></div>'
+              '<span class="rb-keys"><span>Дерматовенерология</span><span>Косметология</span><span>Инъекционные и нитевые методики</span><span>Бизнес-коучинг</span></span>'
               f'<div class="rb-btns">{reg()}</div></div></div>')
     final = ('<section class="rb-sec"><div class="rb-wrap"><div class="rb-panel"><div class="rb-cta"><div><span class="rb-kicker">Первый вебинар бесплатно</span>'
              '<h2>Найдите свою <em>точку опоры</em> на 2027 год</h2><p class="rb-muted">Регистрация на вебинар — на платформе МТС Линк. '

@@ -103,7 +103,7 @@ https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/photo-rej
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/rb-019e4055.js
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/rb-08f9fb77.css
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/rb-0d12aca5.js
-https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/rb-a88e3746.css
+https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/rb-b4f42a3e.css
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/reform-age-collagen-tonic-5d4005-1000.webp
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/reform-age-collagen-tonic-5d4005.webp
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/reform-age-intensive-cream-080430-1000.webp
@@ -121,8 +121,6 @@ https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/repair-ma
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/ronzhina-black-c72869-560.webp
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/ronzhina-black-c72869.webp
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/ronzhina-doctor-a3d507.webp
-https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/ronzhina-portrait-014fe6.webp
-https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/ronzhina-white-dfaff9.webp
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/round-calyra-d98cba-1100.webp
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/round-calyra-d98cba-480.webp
 https://storage.yandexcloud.net/revolution-bio/revolution-bio-site/img/round-calyra-d98cba-760.webp
