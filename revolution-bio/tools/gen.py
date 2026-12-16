@@ -877,6 +877,15 @@ def css():
 #rb .rb-biz-res b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.15;color:#fff;margin:4px 0}
 #rb .rb-biz-res span{font-size:13px;color:var(--muted)}
 #rb .rb-biz-author{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:center}
+#rb .rb-biz-pillars{margin-top:30px}#rb .rb-biz-pillars .rb-feat b{font-size:23px}
+#rb .rb-biz-video{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;border:1px solid rgba(54,203,224,.35);background:#1e2326}
+#rb .rb-biz-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#rb .rb-biz-video--soon{display:grid;place-items:center;text-align:center;background:radial-gradient(closest-side,rgba(54,203,224,.16),transparent),#1e2326}
+#rb .rb-biz-video--soon svg{width:64px;height:64px;padding:16px;border-radius:50%;border:1px solid rgba(54,203,224,.55);fill:none;stroke:var(--accent);stroke-width:1.4;box-shadow:0 0 30px rgba(54,203,224,.35);margin:0 auto 14px}
+#rb .rb-biz-video--soon b{display:block;font-family:var(--serif);font-weight:400;font-size:22px}
+#rb .rb-biz-video--soon span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#rb .rb-biz-intro{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
+@media (max-width:520px){#rb .rb-biz-video--soon>div{padding:0 16px}#rb .rb-biz-video--soon b{font-size:18px}#rb .rb-biz-video--soon svg{width:52px;height:52px;padding:13px;margin-bottom:10px}}
 @media (max-width:820px){#rb .rb-biz-author{grid-template-columns:minmax(0,1fr)}#rb .rb-biz-author .rb-biz-photo{width:min(86%,360px);justify-self:center}}
 #rb .rb-biz-role{color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.06em;margin:-4px 0 14px}
 #rb .rb-biz-plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
@@ -1844,77 +1853,78 @@ def build_article(rel, alias):
     page(alias, d['title'], body, seo_of(s, d['title']))
 
 
-BIZ_REG = 'https://my.mts-link.ru/j/RevolutionBio/businessrongina'  # запись на вебинар (МТС Линк)
-# расписание серии: (число, месяц и год, формат, название, описание, запись на МТС Линк или None).
-# Последняя строка без даты — «следующие вебинары»: график обновляется.
-BIZ_SCHEDULE = [
-    ('19', 'декабря 2026', 'Вводный вебинар · бесплатно для всех косметологов', 'Косметолог 2027. Где ваша точка роста?',
-     'Онлайн, 60 минут, на платформе МТС Линк. Программа — ниже на странице.', True),
-    ('11', 'февраля 2027', 'Очная встреча · для клиентов Revolution Bio', 'Семинар по Calyra Lux 5 и первая очная коуч-сессия',
-     'Семинар по препарату <a href="/calyra-lux-5">Calyra Lux 5</a> и очная коуч-сессия Revolution Business с Викторией Ронжиной.', False),
-]
+BIZ_REG = 'https://my.mts-link.ru/j/RevolutionBio/businessrongina'  # запись на вводный вебинар (МТС Линк)
+# запись вводного вебинара в открытом доступе: ссылка для встраивания, например 'https://rutube.ru/play/embed/<id>';
+# пока None — в блоке показывается «Запись появится здесь» и кнопка записи на вебинар
+BIZ_INTRO_VIDEO = None
 # фото в блоке «Автор программы» — одно, на выбор Виктории: doctor, portrait, white или black
 BIZ_AUTHOR_PHOTO = ('doctor', 'Виктория Ронжина, врач-дерматолог, косметолог')
 
 
 def build_business():
-    """Revolution Business — серия бизнес-тренингов Виктории Ронжиной (по материалам из ПЕРЕДАЧА.md)"""
+    """Revolution Business — направление бизнес-тренингов Виктории Ронжиной (по материалам из ПЕРЕДАЧА.md)"""
     ph = lambda f, w: img('index.html', f'source/revolution-business/ronzhina-{f}.webp', w, 80)
-    reg = lambda cls='rb-btn rb-btn--fill', t='Записаться на вебинар': f'<a class="{cls}" href="{BIZ_REG}" target="_blank" rel="noopener">{t}</a>'
+    reg = lambda cls='rb-btn rb-btn--fill', t='Записаться на вводный вебинар': f'<a class="{cls}" href="{BIZ_REG}" target="_blank" rel="noopener">{t}</a>'
     hero_html = (f'<section class="rb-hero rb-hero--art rb-biz-hero"><div class="rb-wrap"><div>'
                  f'{crumbs([("Косметологам", "/kosmetologam"), ("Revolution Business", None)])}'
                  '<span class="rb-kicker">Авторская программа Виктории Ронжиной</span>'
                  '<h1>Revolution Business <em>Бизнес-тренинги для косметологов</em></h1><hr class="rb-rule">'
-                 f'<div class="rb-btns">{reg(t="Записаться на вводный вебинар")}<a class="rb-btn" href="#seriya">Как устроена программа</a></div></div>'
+                 f'<div class="rb-btns">{reg()}<a class="rb-btn" href="#napravleniya">О программе</a></div></div>'
                  f'<figure class="rb-biz-photo"><img src="{ph("black", 900)}" srcset="{ph("black", 560)} 560w, {ph("black", 900)} 900w" '
                  'sizes="(max-width: 820px) min(78vw, 340px), 400px" width="900" height="1125" alt="Виктория Ронжина" fetchpriority="high">'
                  '<figcaption><b>Revolution Business</b><span>авторская программа</span></figcaption></figure></div></section>')
-    series = ('<div class="rb-biz-two">'
-              '<div class="rb-feat"><span class="rb-biz-n">01</span><span class="rb-biz-lbl">Вводный вебинар</span><b>Знакомство с программой</b>'
-              '<p>Онлайн-вебинар «Косметолог 2027. Где ваша точка роста?».</p><ul class="rb-biz-ul"><li>Участие бесплатное</li><li>Доступен всем косметологам</li><li>Онлайн, на платформе МТС Линк</li></ul>'
-              f'<div class="rb-btns">{reg()}</div></div>'
-              '<div class="rb-feat rb-biz-key"><span class="rb-biz-n">02</span><span class="rb-biz-lbl">Продолжение программы</span><b>Для косметологов, которые работают с продукцией Revolution Bio</b>'
-              '<p>Смешанный формат: онлайн-вебинары и очные тренинги.</p><ul class="rb-biz-ul"><li>Финансы практики и доход</li><li>Пациенты, продажи и коммуникации</li><li>Личный бренд и стратегия</li></ul>'
-              '<div class="rb-btns"><a class="rb-btn" href="/kosmetologam">Стать клиентом Revolution Bio</a></div></div></div>')
-    rows = ''.join(f'<li><div class="rb-biz-date"><div><b>{d}</b><span>{m}</span></div></div><div><span class="rb-biz-lbl">{fmt}</span><h3>{t}</h3>'
-                   f'<p class="rb-muted">{x}</p>{f"<div class=rb-btns>{reg()}</div>" if r else ""}</div></li>' for d, m, fmt, t, x, r in BIZ_SCHEDULE)
-    rows += ('<li><div class="rb-biz-date rb-biz-date--next"><div><b>…</b><span>далее</span></div></div><div><span class="rb-biz-lbl">Онлайн-вебинары серии</span>'
-             '<h3>Следующие встречи — график обновляется</h3><p class="rb-muted">Новые даты появятся здесь. Темы серии:</p><span class="rb-keys">'
-             + ''.join(f'<span>{t}</span>' for t in ('Финансовая грамотность косметолога', 'Привлечение и удержание пациентов', 'Психология продаж и коммуникаций',
-                                                    'Личный бренд и позиционирование', 'Профессиональная уверенность', 'Искусственный интеллект', 'Стратегическое планирование'))
-             + '</span></div></li>')
-    schedule = f'<ol class="rb-biz-sched">{rows}</ol>'
-    prog = [('Опрос', 'Что сегодня ограничивает ваш рост?', 'Пациенты, доход, уверенность, направление развития, усталость или система в работе.'),
-            ('Тренды 2027', 'К чему готовиться косметологу', 'Более рациональный выбор пациентов, больше информации до визита и запрос на доверие.'),
-            ('Кейс с консультации', 'Пациентка уже спросила у нейросети', 'В чём ваша профессиональная ценность: оценка, объяснение показаний и рисков, ответственность, сопровождение.'),
-            ('Диагностика', 'Где находятся ваши деньги?', 'Шесть показателей практики по шкале от 0 до 10: от привлечения пациентов до обоснованности расходов.'),
-            ('Финансовый кейс', 'Одинаковая выручка. Разный результат', 'Считаем доход за рабочий час — главный показатель, который часто никто не проверяет.'),
-            ('Взгляд пациента', 'Почему пациент должен выбрать именно вас?', 'Формула позиционирования: кому вы помогаете, с чем работаете и в чём особенность вашего подхода.'),
-            ('Внутренние ограничения', 'Что мешает сделать следующий шаг?', 'Коучинговые вопросы и ресурсная практика с метафорическими картами.'),
-            ('Личный контракт', 'Моя стратегия на 2027 год', 'Цель, точка А, ресурсы, решение, план на 30 дней и первые 72 часа.')]
-    program = ('<p class="rb-lead">Не лекция, а рабочая встреча: опросы, разбор кейсов и практические задания, которые вы делаете прямо по ходу.</p>'
-               '<ol class="rb-steps" style="margin-top:28px">' + ''.join(f'<li><span class="rb-biz-lbl">{esc(l)}</span><b>{esc(t)}</b><p>{esc(x)}</p></li>' for l, t, x in prog) + '</ol>'
-               '<p class="rb-biz-quote">«Больше работать — не всегда означает больше зарабатывать».<small>Из финансового кейса вебинара</small></p>')
+    about = ('<p class="rb-lead">Revolution Business — программа бизнес-тренингов для косметологов: как зарабатывать больше, не работая больше, '
+             'выстраивать отношения с пациентами и уверенно развивать свою практику. Мы помогаем превращать знания в решения, '
+             'решения — в действия, а действия — в результат.</p>')
+    pillar = lambda ic, lbl, t, x, items: (f'<div class="rb-feat"><svg viewBox="0 0 24 24" aria-hidden="true">{ic}</svg><span class="rb-biz-lbl">{lbl}</span><b>{t}</b><p>{x}</p>'
+                                         '<ul class="rb-biz-ul">' + ''.join(f'<li>{i}</li>' for i in items) + '</ul></div>')
+    pillars = ('<div class="rb-feats rb-feats--3 rb-biz-pillars">'
+               + pillar(ICON['stairs'], 'Финансы', 'Финансовая грамотность', 'Где на самом деле находятся деньги практики и как их считать.',
+                        ['Доход за рабочий час — главный показатель', 'Шесть показателей практики: от привлечения пациентов до расходов',
+                         'Обоснованность расходов и ценообразование', 'Стратегия и план развития на год'])
+               + pillar(ICON['heart'], 'Психология', 'Психология и уверенность', 'Что мешает сделать следующий шаг и как с этим работать.',
+                        ['Психология продаж и коммуникаций с пациентами', 'Профессиональная уверенность',
+                         'Внутренние ограничения и ресурсы: коучинговые вопросы, метафорические карты', 'Профилактика усталости и выгорания'])
+               + pillar(ICON['flask'], 'Профессия', 'Профессиональные знания', 'Что меняется в косметологии и как оставаться выбором пациента.',
+                        ['Тренды и ожидания пациентов', 'Пациент с вопросами от нейросети: ваша ценность на консультации',
+                         'Позиционирование и личный бренд', 'Семинары по препаратам Revolution Bio'])
+               + '</div>')
     rows = [('Выручка', '400 000 ₽', '400 000 ₽'), ('Расходы', '250 000 ₽', '160 000 ₽'), ('Рабочее время', '160 часов', '100 часов'),
             ('Остаток после расходов', '150 000 ₽', '240 000 ₽'), ('Доход за рабочий час', '938 ₽', '2 400 ₽')]
     field = lambda n, lab, val: f'<label>{lab}<input name="{n}" type="text" inputmode="numeric" value="{val}" autocomplete="off"></label>'
-    calc = ('<div class="rb-split"><div><table class="rb-biz-table"><thead><tr><th>Показатель</th><th>Косметолог А</th><th>Косметолог Б</th></tr></thead><tbody>'
+    calc = ('<p class="rb-lead">Пример из программы: «Больше работать — не всегда означает больше зарабатывать».</p>'
+            '<div class="rb-split" style="margin-top:24px"><div><table class="rb-biz-table"><thead><tr><th>Показатель</th><th>Косметолог А</th><th>Косметолог Б</th></tr></thead><tbody>'
             + ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in rows) + '</tbody></table>'
             '<p class="rb-muted" style="font-size:13px;margin-top:12px">Цифры приведены в качестве учебного примера.</p>'
             '<div class="rb-biz-x"><b>×2,5</b><p>столько приносит час работы косметолога Б при той же выручке</p></div></div>'
             '<form class="rb-panel rb-biz-calc" data-rb-calc novalidate><h3>Рассчитайте <em>свой рабочий час</em></h3>'
             + field('rev', 'Выручка за месяц, ₽', '400 000') + field('exp', 'Все расходы за месяц, ₽', '160 000') + field('hrs', 'Рабочих часов в месяц', '100')
             + '<div class="rb-biz-res" aria-live="polite"><small>Доход за рабочий час</small><b data-out>2 400 ₽</b><span data-hint>Доход за час = (выручка − расходы) ÷ рабочие часы</span></div></form></div>')
+    fmt = ('<div class="rb-biz-two">'
+           '<div class="rb-feat"><span class="rb-biz-n">01</span><span class="rb-biz-lbl">Для всех косметологов</span><b>Вводный вебинар</b>'
+           '<p>Знакомство с программой и форматом.</p><ul class="rb-biz-ul"><li>Участие бесплатное</li><li>Онлайн, на платформе МТС Линк</li><li>Запись — в открытом доступе на этой странице</li></ul>'
+           '<div class="rb-btns"><a class="rb-btn" href="#vvodnyj">Подробнее о вебинаре</a></div></div>'
+           '<div class="rb-feat rb-biz-key"><span class="rb-biz-n">02</span><span class="rb-biz-lbl">Для клиентов Revolution Bio</span><b>Программа тренингов</b>'
+           '<p>Для косметологов, которые работают с продукцией Revolution Bio. Смешанный формат:</p>'
+           '<ul class="rb-biz-ul"><li>Онлайн-вебинары</li><li>Очные тренинги и коуч-сессии — первая очная встреча 11 февраля 2027</li>'
+           '<li>Семинары по препаратам</li></ul><p class="rb-muted" style="margin-top:12px">График встреч обновляется.</p>'
+           '<div class="rb-btns"><a class="rb-btn" href="/kosmetologam">Стать клиентом Revolution Bio</a></div></div></div>')
     takeaways = feats([(ICON['search'], 'Точка роста', 'Понимание, что сейчас сдерживает практику.'),
                        (ICON['star'], 'Ваша ценность', 'Осознание своей профессиональной ценности: за что пациенты выбирают именно вас.'),
                        (ICON['heart'], 'Внутренние ресурсы', 'Понимание, на что можно опереться.'),
-                       (ICON['chat'], 'Индивидуальное решение', 'Своё решение для развития, а не общий совет.'),
-                       (ICON['stairs'], 'Стратегия на 2027 год', 'Основа плана на год.'),
-                       (ICON['doc'], 'План первых действий', 'Конкретные шаги на 30 дней и первые 72 часа.')], cols=3)
-    topics = ('<h3 style="margin-top:44px">Темы <em>следующих встреч серии</em></h3><span class="rb-keys">'
-              + ''.join(f'<span>{t}</span>' for t in ('Финансовая грамотность косметолога', 'Привлечение и удержание пациентов', 'Психология продаж и коммуникаций',
-                                                     'Личный бренд и позиционирование', 'Профессиональная уверенность', 'Искусственный интеллект', 'Стратегическое планирование'))
-              + '</span>')
+                       (ICON['chat'], 'Своё решение', 'Индивидуальное решение для развития, а не общий совет.'),
+                       (ICON['stairs'], 'Стратегия', 'Основа плана развития практики.'),
+                       (ICON['doc'], 'План действий', 'Конкретные шаги: на 30 дней и первые 72 часа.')], cols=3)
+    video = (f'<div class="rb-biz-video"><iframe src="{BIZ_INTRO_VIDEO}" allow="clipboard-write; autoplay" allowfullscreen loading="lazy" title="Вводный вебинар Revolution Business"></iframe></div>'
+             if BIZ_INTRO_VIDEO else
+             '<div class="rb-biz-video rb-biz-video--soon"><div><svg viewBox="0 0 24 24" aria-hidden="true">' + ICON['play'] + '</svg>'
+             '<b>Запись вебинара появится здесь</b><span>в открытом доступе</span></div></div>')
+    intro = ('<div class="rb-split rb-biz-intro">' + video + '<div>'
+             '<span class="rb-biz-lbl">Бесплатно · онлайн · для всех косметологов</span><h3 style="font-size:30px;margin:0 0 12px">«Косметолог 2027. <em>Где ваша точка роста?</em>»</h3>'
+             '<div class="rb-rich"><p>Вводная встреча программы: знакомство с форматом Revolution Business и первые практические инструменты.</p>'
+             '<ul><li>Тренды и ожидания пациентов</li><li>Где находятся деньги практики и доход за рабочий час</li>'
+             '<li>Почему пациент выбирает именно вас</li><li>Личная стратегия и план первых действий</li></ul></div>'
+             + ('' if BIZ_INTRO_VIDEO else f'<div class="rb-btns">{reg()}</div>') + '</div></div>')
     af, alt = BIZ_AUTHOR_PHOTO
     author = ('<div class="rb-split rb-biz-author">'
               f'<figure class="rb-biz-photo"><img src="{ph(af, 600)}" width="600" height="750" alt="{esc(alt)}" loading="lazy"></figure>'
@@ -1926,24 +1936,23 @@ def build_business():
               '<li>МГМСУ им. А. И. Евдокимова (2014); дерматовенерология — ЦГМА Управления делами Президента РФ (2016); '
               'косметология — Московский научно-практический центр дерматовенерологии и косметологии (2016)</li></ul></div>'
               '<span class="rb-keys"><span>Дерматовенерология</span><span>Косметология</span><span>Инъекционные и нитевые методики</span><span>Бизнес-коучинг</span></span>'
-              f'<div class="rb-btns">{reg()}</div></div></div>')
-    final = ('<section class="rb-sec"><div class="rb-wrap"><div class="rb-panel"><div class="rb-cta"><div><span class="rb-kicker">Участие бесплатное</span>'
-             '<h2>Начните с <em>вводного вебинара</em></h2><p class="rb-muted">Участие бесплатное, вебинар доступен всем косметологам. '
-             'Продолжение программы — вебинары и очные тренинги для косметологов, которые работают с продукцией Revolution Bio.</p></div>'
-             f'<div class="rb-btns">{reg(t="Записаться на вводный вебинар")}<a class="rb-btn" href="/kosmetologam">Стать клиентом Revolution Bio</a></div></div>'
-             '</div></div></section>')
+              '</div></div>')
+    final = ('<section class="rb-sec"><div class="rb-wrap"><div class="rb-panel"><div class="rb-cta"><div><span class="rb-kicker">Revolution Business</span>'
+             '<h2>Развивайте практику <em>вместе с нами</em></h2><p class="rb-muted">Начните с бесплатного вводного вебинара. '
+             'Программа тренингов — для косметологов, которые работают с продукцией Revolution Bio.</p></div>'
+             f'<div class="rb-btns">{reg()}<a class="rb-btn" href="/kosmetologam">Стать клиентом Revolution Bio</a></div></div></div></div></section>')
     body = ('<div class="rb-biz">' + hero_html
-            + section('Как устроена программа', 'Начните с <em>бесплатного вебинара</em>', series, sid='seriya')
-            + section('Расписание', 'Встречи <em>серии</em>', schedule, sid='raspisanie')
-            + section('Вводный вебинар · 60 минут', '«Косметолог 2027. <em>Где ваша точка роста?</em>»', program, sid='programma')
+            + section('О программе', 'Бизнес-развитие <em>для косметологов</em>', about + pillars, sid='napravleniya')
             + section('Финансовый бизнес-кейс', 'Одинаковая выручка. <em>Разный результат</em>', calc, sid='raschet')
-            + section('Итоги вводного вебинара', 'От знаний — <em>к действиям</em>', takeaways)
-            + section('Автор программы', 'Кто ведёт встречи', author, sid='avtor')
+            + section('Результат', 'Что дают <em>тренинги</em>', takeaways)
+            + section('Формат', 'Как устроена <em>программа</em>', fmt, sid='format')
+            + section('Вводный вебинар', 'Посмотрите, <em>с чего мы начинаем</em>', intro, sid='vvodnyj')
+            + section('Автор программы', 'Кто ведёт тренинги', author, sid='avtor')
             + final + '</div>')
     page('/revolution-business', 'Revolution Business', body, {
         'title': 'Revolution Business — бизнес-тренинги для косметологов, авторская программа Виктории Ронжиной | Революшн Био',
-        'description': 'Revolution Business — авторская программа бизнес-тренингов Виктории Ронжиной для косметологов. Вводный вебинар — бесплатно для всех косметологов, продолжение — вебинары и очные тренинги для клиентов Revolution Bio.',
-        'keywords': 'Revolution Business, бизнес-тренинг для косметологов, вебинар для косметологов, Виктория Ронжина, доход косметолога, Революшн Био'})
+        'description': 'Revolution Business — авторская программа бизнес-тренингов Виктории Ронжиной для косметологов: финансовая грамотность, психология и профессиональные знания. Вводный вебинар — бесплатно.',
+        'keywords': 'Revolution Business, бизнес-тренинги для косметологов, финансовая грамотность косметолога, психология продаж, Виктория Ронжина, Революшн Био'})
 
 
 ABOUT_STATS = [('с 2022', 'года на рынке'), ('15 000', 'клиентов в нашей базе'), ('5', 'инновационных технологий: пептиды, экзосомы, PN, PDRN, CAP Пептид 5'), ('ISO · GMP', 'стандарты производства')]
