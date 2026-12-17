@@ -1906,7 +1906,7 @@ def build_business():
            '<div class="rb-btns"><a class="rb-btn" href="#vvodnyj">Подробнее о вебинаре</a></div></div>'
            '<div class="rb-feat rb-biz-key"><span class="rb-biz-n">02</span><span class="rb-biz-lbl">Для клиентов Revolution Bio</span><b>Программа тренингов</b>'
            '<p>Для косметологов, которые работают с продукцией Revolution Bio. Смешанный формат:</p>'
-           '<ul class="rb-biz-ul"><li>Онлайн-вебинары</li><li>Очные тренинги и коуч-сессии — первая очная встреча 11 февраля 2027</li>'
+           '<ul class="rb-biz-ul"><li>Онлайн-вебинары</li><li>Очные тренинги и коуч-сессии — первая очная встреча 15 апреля 2027</li>'
            '<li>Семинары по препаратам</li></ul><p class="rb-muted" style="margin-top:12px">График встреч обновляется.</p>'
            '<div class="rb-btns"><a class="rb-btn" href="/kosmetologam">Стать клиентом Revolution Bio</a></div></div></div>')
     takeaways = feats([(ICON['search'], 'Точка роста', 'Понимание, что сейчас сдерживает практику.'),
